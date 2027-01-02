@@ -23,6 +23,14 @@ a.card:hover{transform:translateY(-5px)}
 .icon{font-size:46px;display:inline-block}.wiggle{animation:wiggle 2.6s ease-in-out infinite}.float{animation:float 2.8s ease-in-out infinite}.pulse{animation:pulse 2.2s ease-in-out infinite}.spin{animation:spin 7s linear infinite}
 .card b{display:block;font-size:21px;margin:10px 0 5px}.card span{color:#64748b}
 .math{margin:34px 0 8px;padding:24px;border-radius:28px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:3px dashed #f59e0b}.math h2{text-align:center;color:#b45309;font-size:30px;margin:0 0 6px}.math p{text-align:center;color:#92400e;margin:0 0 18px}.math a.card{border-top-color:#f59e0b;max-width:520px;margin:auto}footer{text-align:center;color:#94a3b8;font-size:13px;padding:30px 10px 18px}
+.card.pkg{display:block;background:#fff;border-radius:24px;padding:24px;box-shadow:0 8px 22px #0000000d;border-top:6px solid #e2e8f0}
+.g4 .card.pkg{border-top-color:#7dd3fc}.g5 .card.pkg{border-top-color:#f9a8d4}.g6 .card.pkg{border-top-color:#6ee7b7}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns a{flex:1 1 30%;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:10px 6px;border-radius:14px;background:#f1f5f9;color:#334155;border:2px solid #e2e8f0;transition:.2s}
+.btns a:hover{transform:translateY(-2px)}
+.g4 .btns a{background:#e0f2fe;border-color:#bae6fd;color:#0369a1}
+.g5 .btns a{background:#fce7f3;border-color:#fbcfe8;color:#be185d}
+.g6 .btns a{background:#d1fae5;border-color:#a7f3d0;color:#047857}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
@@ -41,7 +49,7 @@ a.card:hover{transform:translateY(-5px)}
 <section class="g4 show"><div class="grid">
 <a class="card" href="grade4/magnet/"><span class="icon wiggle">🧲</span><b>آهن‌ربا در زندگی</b><span>درس ۷ علوم چهارم</span></a>
 <a class="card" href="grade4/night-sky/"><span class="icon float">🌙</span><b>آسمان در شب</b><span>درس ۸ علوم چهارم</span></a>
-<a class="card" href="grade4/body-1/"><span class="icon float">🔬</span><b>بدن ما ۱</b><span>درس ۹ علوم چهارم: سلول و گوارش</span></a>
+<div class="card pkg"><span class="icon float">🔬</span><b>بدن ما ۱</b><span>درس ۹ علوم چهارم: سلول و گوارش ـ برای کاوشگران چهارم</span><div class="btns"><a href="grade4/body-1/">▶️ فایل تعاملی</a><a href="grade4/body-1/slides.pdf">🖼️ اسلاید و اینفوگرافیک PDF</a><a href="grade4/body-1/worksheet.pdf">✏️ کاربرگ PDF</a></div></div>
 <a class="card" href="grade4/review-1-8/"><span class="icon pulse">🚀</span><b>مرور درس ۱ تا ۸</b><span>سفر مرور فضانوردان چهارم</span></a>
 <a class="card" href="grade4/review/"><span class="icon pulse">✨</span><b>مرور علوم چهارم</b><span>مرور و بازی چند درس</span></a>
 <a class="card" href="https://royasn.github.io/grade-4-science-quiz/"><span class="icon float">📝</span><b>آزمون علوم چهارم</b><span>مرور درس‌های ۱ تا ۷</span></a>
@@ -50,7 +58,7 @@ a.card:hover{transform:translateY(-5px)}
 <a class="card" href="grade5/eye-ear/"><span class="icon float">👁️👂</span><b>کاوشگران پنجم؛ چه خبر؟</b><span>درس ۶: چشم و گوش</span></a>
 <a class="card" href="grade5/whats-new-2/"><span class="icon pulse">👅👃✋</span><b>چه خبر؟ ۲</b><span>درس ۷: چشایی، بویایی و لامسه</span></a>
 <a class="card" href="https://royasn.github.io/-/"><span class="icon wiggle">📝</span><b>آزمون علوم پنجم</b><span>مرور چند درس</span></a>
-<a class="card" href="grade5/levers-1/"><span class="icon wiggle">⚖️</span><b>کارها آسان می‌شود ۱</b><span>درس ۸ علوم پنجم: اهرم‌ها</span></a>
+<div class="card pkg"><span class="icon wiggle">⚖️</span><b>کارها آسان می‌شود ۱</b><span>درس ۸ علوم پنجم: اهرم‌ها</span><div class="btns"><a href="grade5/levers-1/">▶️ فایل تعاملی</a><a href="grade5/levers-1/slides.pdf">🖼️ اسلاید و اینفوگرافیک PDF</a><a href="grade5/levers-1/worksheet.pdf">✏️ کاربرگ PDF</a></div></div>
 </div></section>
 <section class="g6"><div class="grid">
 <a class="card" href="grade6/lesson1/"><span class="icon wiggle">🔔</span><b>زنگ علوم</b><span>درس ۱ علوم ششم</span></a>
@@ -58,7 +66,7 @@ a.card:hover{transform:translateY(-5px)}
 <a class="card" href="grade6/earth/"><span class="icon pulse">🌋</span><b>مأموریت زمین پویا</b><span>درس ۵ علوم ششم</span></a>
 <a class="card" href="grade6/force/"><span class="icon pulse">🏋️</span><b>مأموریت ورزش و نیرو</b><span>درس ۶ علوم ششم</span></a>
 <a class="card" href="grade6/force-2/"><span class="icon wiggle">🧲✈️</span><b>ورزش و نیرو ۲</b><span>درس ۷ علوم ششم</span></a>
-<a class="card" href="grade6/design-build/"><span class="icon float">🛠️</span><b>طراحی کنیم و بسازیم</b><span>درس ۸ علوم ششم: طراحی و ساخت وسیله</span></a>
+<div class="card pkg"><span class="icon float">🛠️</span><b>طراحی کنیم و بسازیم</b><span>درس ۸ علوم ششم: طراحی و ساخت وسیله</span><div class="btns"><a href="grade6/design-build/">▶️ فایل تعاملی</a><a href="grade6/design-build/slides.pdf">🖼️ اسلاید و اینفوگرافیک PDF</a><a href="grade6/design-build/worksheet.pdf">✏️ کاربرگ PDF</a></div></div>
 <a class="card" href="grade6/quiz/"><span class="icon float">📝</span><b>آزمون علوم ششم</b><span>مرور درس‌های ۱ تا ۵</span></a>
 </div></section>
 <div class="math"><h2>🧮 ریاضی چهارم</h2><p>بخش جداگانهٔ ریاضی؛ جدا از درس‌های علوم</p><div class="grid"><a class="card" href="grade4/math-hammer-division/"><span class="icon wiggle">🔨🐦</span><b>انیمیشن تقسیم چکشی</b><span>پیپ کوچولو و چَکُشِ جادویی + کارت‌های نقش‌خوانی</span></a><a class="card" href="grade4/math-hammer-division/interactive/"><span class="icon float">🏘️🔨</span><b>درس تعاملی تقسیم چکشی</b><span>شهرک مهندسان کوچولو؛ آموزش، چک‌نویس، بازی و آزمون</span></a></div></div>
