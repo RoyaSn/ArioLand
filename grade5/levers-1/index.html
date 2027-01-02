@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>کارها آسان می‌شود (۱) ـ علوم پنجم</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5ea; --card:#fffdf7; --ink:#263238; --muted:#5d6d66;
+  --teal:#0e9594; --teal-d:#0a7372; --orange:#f2991f; --red:#e4572e;
+  --pink:#d6336c; --blue:#2a6f97; --green:#43aa5b; --purple:#7b5ea7;
+  --line:#eadfc8; --shadow:0 6px 22px rgba(120,90,40,.10);
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.9;font-size:17px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 90px}
+h1,h2,h3{line-height:1.5;margin:0}
+button{font-family:inherit;cursor:pointer}
+svg{max-width:100%}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,245,234,.94);
+  backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;
+  align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .ttl{font-weight:800;font-size:16px}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.topbar nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;
+  padding:6px 12px;border-radius:999px;background:#fff;border:2px solid var(--line);min-height:36px;
+  display:inline-flex;align-items:center}
+.topbar nav a:hover{border-color:var(--teal);color:var(--teal-d)}
+.stars-pill{background:#fff3d6;border:2px solid #f2c94c;border-radius:999px;
+  padding:4px 14px;font-weight:800;font-size:15px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.mute-btn{background:#fff;border:2px solid var(--line);border-radius:999px;
+  width:40px;height:40px;font-size:18px;display:inline-flex;align-items:center;justify-content:center}
+
+.hero{text-align:center;padding:38px 0 8px}
+.hero .kicker{display:inline-block;background:var(--teal);color:#fff;font-weight:800;
+  border-radius:999px;padding:4px 18px;font-size:15px}
+.hero h1{font-size:clamp(34px,7vw,56px);font-weight:900;margin:14px 0 4px}
+.hero .sub{font-size:clamp(17px,3.4vw,22px);color:var(--muted);font-weight:700;margin:0}
+.hero-card{margin:26px auto 0;background:var(--card);border:3px solid var(--teal);
+  border-radius:26px;box-shadow:var(--shadow);padding:22px 18px 14px;max-width:880px}
+.hero-card p{margin:10px 6px 4px;font-size:18px}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{border:none;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:800;
+  min-height:48px;transition:transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:active{transform:scale(.97)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 5px 0 var(--teal-d)}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 5px 0 #c97a0e}
+.btn-ghost{background:#fff;color:var(--ink);border:2.5px solid var(--line);box-shadow:0 4px 0 var(--line)}
+
+section{margin-top:56px;scroll-margin-top:76px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head .num{display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;color:#fff;font-weight:900;font-size:20px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(26px,5vw,38px);font-weight:900}
+.sec-head p{color:var(--muted);font-weight:700;margin:6px auto 0;max-width:660px;font-size:17px}
+
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+
+.icard{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+  border:3px solid;display:flex;flex-direction:column}
+.icard .pic{background:#fff;padding:18px 14px 8px;display:flex;align-items:center;justify-content:center;min-height:170px}
+.icard .band{color:#fff;text-align:center;font-weight:900;font-size:20px;padding:10px 12px;line-height:1.6}
+.icard .body{padding:14px 18px 18px;text-align:center;font-size:16.5px;flex:1}
+.icard .body p{margin:0}
+.c-teal{border-color:var(--teal)} .c-teal .band{background:var(--teal)}
+.c-orange{border-color:var(--orange)} .c-orange .band{background:var(--orange)}
+.c-pink{border-color:var(--pink)} .c-pink .band{background:var(--pink)}
+.c-blue{border-color:var(--blue)} .c-blue .band{background:var(--blue)}
+.c-red{border-color:var(--red)} .c-red .band{background:var(--red)}
+.c-green{border-color:var(--green)} .c-green .band{background:var(--green)}
+.c-purple{border-color:var(--purple)} .c-purple .band{background:var(--purple)}
+
+.big-card{background:var(--card);border:3px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);padding:24px 20px}
+.note{background:#fff7e0;border:2.5px dashed #f2c94c;border-radius:18px;
+  padding:14px 18px;font-weight:700;text-align:center;margin-top:18px;font-size:17px}
+.note b{color:#b97e06}
+
+.part-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.part-btn{border:3px solid;border-radius:999px;background:#fff;font-weight:900;
+  font-size:17px;padding:9px 22px;min-height:48px;transition:all .15s}
+.part-btn[data-part="fulcrum"]{border-color:var(--teal);color:var(--teal-d)}
+.part-btn[data-part="effort"]{border-color:var(--orange);color:#c97a0e}
+.part-btn[data-part="load"]{border-color:var(--pink);color:var(--pink)}
+.part-btn.on[data-part="fulcrum"]{background:var(--teal);color:#fff}
+.part-btn.on[data-part="effort"]{background:var(--orange);color:#fff}
+.part-btn.on[data-part="load"]{background:var(--pink);color:#fff}
+.part-info{text-align:center;font-size:18px;font-weight:700;min-height:58px;
+  max-width:680px;margin:10px auto 0}
+.diagram{width:100%;height:auto;display:block}
+.diagram .lbl{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:900}
+.dim{opacity:.16;transition:opacity .25s}
+.hl{transition:opacity .25s}
+
+.sim-scene{background:linear-gradient(#eaf7f7,#fffdf7 78%);border-radius:20px;
+  border:2.5px solid #cfe8e7;padding:10px 6px 0}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:820px){.controls{grid-template-columns:1fr}}
+.ctrl{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.ctrl label{font-weight:900;display:flex;justify-content:space-between;align-items:center;font-size:16px;gap:8px}
+.ctrl label .val{background:#fff3d6;border-radius:999px;padding:1px 14px;font-size:15.5px;white-space:nowrap}
+.ctrl small{color:var(--muted);font-weight:700;display:block;margin-top:2px}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal);cursor:pointer;direction:ltr}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:640px){.readout{grid-template-columns:1fr}}
+.ro{border-radius:18px;padding:12px 16px;text-align:center;font-weight:800;font-size:16px;border:2.5px solid}
+.ro .big{font-size:26px;font-weight:900;display:block;line-height:1.5}
+.ro-need{background:#fff0f5;border-color:#f3b8cf;color:#a61e54}
+.ro-have{background:#fff6e8;border-color:#f6cf96;color:#9a5b06}
+.ro-state{background:#eafaf0;border-color:#a9dfba;color:#1e7a3c}
+.sim-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.feedback{text-align:center;font-weight:900;font-size:19px;min-height:40px;margin-top:14px}
+.feedback.good{color:#1e7a3c}.feedback.try{color:#c0392b}
+.challenge{background:#fdf0ff;border:3px solid #d9b8f0;border-radius:22px;padding:18px 20px;margin-top:20px;text-align:center}
+.challenge h3{color:#6a3fa0;font-size:21px}
+.challenge p{margin:6px 0 0;font-weight:700}
+
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:3px solid var(--line);background:#fff;border-radius:999px;font-weight:900;
+  font-size:16.5px;padding:9px 22px;min-height:48px}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hidden{display:none!important}
+
+.weight-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.wbtn{border:none;border-radius:16px;color:#fff;font-weight:900;font-size:18px;
+  padding:12px 22px;min-height:52px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.wbtn:active{transform:translateY(2px);box-shadow:none}
+
+.order{display:flex;align-items:center;justify-content:center;margin:4px 0 2px;direction:ltr}
+.order .dot{width:56px;height:56px;border-radius:50%;color:#fff;font-weight:900;font-size:13.5px;
+  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;padding:3px;z-index:1;flex:none}
+.order .bar{height:8px;width:40px;background:#d8c9a8;border-radius:4px;margin:0 -4px;flex:none}
+.d-f{background:var(--teal)} .d-e{background:var(--orange)} .d-l{background:var(--pink)}
+.ex-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.chip{border:2.5px solid var(--line);background:#fff;border-radius:999px;font-weight:800;
+  font-size:15.5px;padding:7px 16px;min-height:40px}
+.chip:hover{border-color:var(--teal)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ex-info{text-align:center;font-weight:700;font-size:17.5px;max-width:720px;margin:16px auto 0;min-height:64px}
+
+.game-card{max-width:760px;margin:0 auto;text-align:center}
+.game-pic{background:#fff;border:3px solid var(--line);border-radius:22px;padding:22px 14px 12px}
+.game-pic .tool-name{font-size:26px;font-weight:900;margin-top:6px}
+.game-pic .tool-hint{color:var(--muted);font-weight:700}
+.choice-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.choice{border:3px solid var(--line);background:#fff;border-radius:18px;font-weight:900;
+  font-size:17px;padding:13px 24px;min-height:56px;min-width:130px;transition:all .15s}
+.choice:hover{border-color:var(--teal)}
+.choice.right{background:#e6f7ec;border-color:var(--green);color:#1e7a3c}
+.choice.wrong{background:#fdecea;border-color:#e57373;color:#b03a2e}
+.choice:disabled{cursor:default;opacity:.9}
+.progress{height:14px;background:#efe6d0;border-radius:999px;overflow:hidden;margin:0 auto 18px;max-width:760px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--teal));
+  border-radius:999px;transition:width .4s;width:0}
+.score-line{text-align:center;font-weight:900;font-size:17px;margin-bottom:12px}
+.q-text{font-size:21px;font-weight:900;text-align:center;line-height:1.8}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:640px){.q-opts{grid-template-columns:1fr}}
+.q-opt{border:3px solid var(--line);background:#fff;border-radius:18px;font-weight:800;
+  font-size:17px;padding:14px 16px;min-height:58px;text-align:right;line-height:1.7}
+.q-opt:hover{border-color:var(--teal)}
+.q-opt.right{background:#e6f7ec;border-color:var(--green);color:#1e7a3c}
+.q-opt.wrong{background:#fdecea;border-color:#e57373;color:#b03a2e}
+.q-opt:disabled{cursor:default}
+.final-box{text-align:center;padding:10px 6px}
+.final-box .big-stars{font-size:52px;letter-spacing:6px;line-height:1.4}
+.secret{background:#eaf7f7;border:2.5px dashed var(--teal);border-radius:16px;
+  padding:12px 18px;font-weight:900;font-size:19px;display:inline-block;margin-top:12px;color:var(--teal-d)}
+
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--purple);color:#fff;
+  font-weight:900;display:inline-flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:8px}
+
+table.sum{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;
+  border-radius:20px;border:3px solid var(--line);background:#fff;font-size:16.5px}
+table.sum th,table.sum td{padding:13px 14px;text-align:center;border-bottom:2px solid #f0e7d2}
+table.sum th{color:#fff;font-weight:900;font-size:17px}
+table.sum tr:last-child td{border-bottom:none}
+@media(max-width:640px){
+  table.sum thead{display:none}
+  table.sum,table.sum tr,table.sum td{display:block;width:100%}
+  table.sum tr{border-bottom:3px solid var(--line);padding:8px 0}
+  table.sum td{border-bottom:none;padding:6px 14px;text-align:right}
+  table.sum td::before{content:attr(data-h) "：";font-weight:900;color:var(--muted)}
+}
+footer{text-align:center;margin-top:64px;color:var(--muted);font-weight:700}
+footer .credit{display:inline-block;background:#efe6d0;border-radius:999px;
+  padding:8px 26px;color:var(--ink);font-weight:900;font-size:16.5px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:11px;height:16px;border-radius:3px;
+  animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="ttl">کارها آسان می‌شود (۱)</span>
+    <span class="stars-pill">⭐ <span id="starCount">۰</span></span>
+    <button class="mute-btn" id="muteBtn" aria-label="قطع یا وصل صدا">🔊</button>
+    <nav>
+      <a href="#parts">سه بخش اهرم</a>
+      <a href="#sim">شبیه‌ساز</a>
+      <a href="#scale">ترازو</a>
+      <a href="#types">انواع اهرم</a>
+      <a href="#game">بازی</a>
+      <a href="#quiz">آزمون</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">علوم پنجم دبستان • درس ۸</span>
+  <h1>کارها آسان می‌شود (۱)</h1>
+  <p class="sub">سلام کاوشگران پنجم! امروز رازِ اهرم‌ها را کشف می‌کنیم 🕵️</p>
+  <div class="hero-card">
+    <svg class="diagram" viewBox="0 0 640 250" role="img" aria-label="اهرم: میله‌ای روی تکیه‌گاه که بار سنگین را با نیروی کم بلند می‌کند">
+      <rect x="30" y="238" width="580" height="10" rx="5" fill="#d8c9a8"/>
+      <g id="heroPlank" style="transform-origin:250px 176px;transition:transform 1.4s ease">
+        <rect x="70" y="162" width="500" height="20" rx="10" fill="#f2991f"/>
+        <rect x="86" y="104" width="86" height="60" rx="10" fill="#d6336c"/>
+        <text x="129" y="130" text-anchor="middle" fill="#fff" font-size="19" class="lbl">بار سنگین</text>
+        <text x="129" y="154" text-anchor="middle" fill="#ffd9e8" font-size="16" class="lbl">۸۰ کیلوگرم</text>
+        <circle cx="540" cy="128" r="21" fill="#ffd9b3" stroke="#e0a05a" stroke-width="3"/>
+        <path d="M540 149 L540 164" stroke="#e0a05a" stroke-width="9" stroke-linecap="round"/>
+        <path d="M522 108 q18 -20 36 0" fill="none" stroke="#5b3a29" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="532" cy="126" r="3" fill="#263238"/><circle cx="548" cy="126" r="3" fill="#263238"/>
+        <path d="M531 137 q9 7 18 0" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path d="M250 176 L214 238 L286 238 Z" fill="#0e9594"/>
+      <circle cx="250" cy="176" r="9" fill="#0a7372"/>
+      <text x="250" y="222" text-anchor="middle" fill="#fff" font-size="17" class="lbl">تکیه‌گاه</text>
+      <path d="M540 60 L540 96" stroke="#f2991f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M526 84 L540 102 L554 84" fill="none" stroke="#f2991f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="540" y="44" text-anchor="middle" fill="#c97a0e" font-size="19" class="lbl">نیروی محرکِ کم!</text>
+      <text x="129" y="88" text-anchor="middle" fill="#d6336c" font-size="19" class="lbl">جسم (بار)</text>
+    </svg>
+    <p>یک بچه چطور می‌تواند بارِ <b>۸۰ کیلوگرمی</b> را بلند کند؟ با یک میله و یک تکیه‌گاه!
+    این وسیله‌ی شگفت‌انگیز اسمش <b>«اهرم»</b> است. بیا رازش را پیدا کنیم.</p>
+  </div>
+  <div class="hero-btns">
+    <a class="btn btn-teal" href="#machine">شروع کاوش 🚀</a>
+    <a class="btn btn-orange" href="#sim">مستقیم برو سراغ شبیه‌ساز 🎮</a>
+  </div>
+</header>
+
+<section id="machine">
+  <div class="sec-head">
+    <span class="num" style="background:var(--blue)">۱</span>
+    <h2>ماشین ساده یعنی چه؟</h2>
+    <p>ماشین فقط ماشینِ خیابان نیست! هر وسیله‌ای که انجام دادنِ کاری را برای ما آسان‌تر کند، یک ماشین است.</p>
+  </div>
+  <div class="grid g3">
+    <div class="icard c-blue">
+      <div class="pic"><svg viewBox="0 0 200 130" width="190" aria-hidden="true">
+        <circle cx="52" cy="42" r="24" fill="none" stroke="#2a6f97" stroke-width="9"/>
+        <circle cx="52" cy="92" r="24" fill="none" stroke="#2a6f97" stroke-width="9"/>
+        <path d="M68 56 L168 100 M68 78 L168 34" stroke="#f2991f" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="104" cy="67" r="8" fill="#263238"/>
+      </svg></div>
+      <div class="band">قیچی</div>
+      <div class="body"><p>با قیچی کاغذ و پارچه را راحت‌تر از دستِ خالی می‌بُریم.</p></div>
+    </div>
+    <div class="icard c-teal">
+      <div class="pic"><svg viewBox="0 0 200 130" width="190" aria-hidden="true">
+        <path d="M28 34 L128 34 L112 78 L52 78 Z" fill="#0e9594"/>
+        <path d="M128 40 L176 22 M112 72 L176 60" stroke="#0a7372" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="62" cy="102" r="20" fill="#263238"/><circle cx="62" cy="102" r="8" fill="#fff"/>
+        <path d="M96 78 L104 108" stroke="#0a7372" stroke-width="8" stroke-linecap="round"/>
+      </svg></div>
+      <div class="band">فرغون</div>
+      <div class="body"><p>با فرغون خاک و سنگِ سنگین را با نیروی کمتر جابه‌جا می‌کنیم.</p></div>
+    </div>
+    <div class="icard c-orange">
+      <div class="pic"><svg viewBox="0 0 200 130" width="190" aria-hidden="true">
+        <rect x="18" y="58" width="164" height="14" rx="7" fill="#f2991f"/>
+        <path d="M100 72 L78 116 L122 116 Z" fill="#0e9594"/>
+        <circle cx="38" cy="38" r="17" fill="#ffd9b3" stroke="#e0a05a" stroke-width="3"/>
+        <circle cx="162" cy="38" r="17" fill="#ffd9b3" stroke="#e0a05a" stroke-width="3"/>
+        <path d="M38 55 L38 60 M162 55 L162 60" stroke="#e0a05a" stroke-width="8" stroke-linecap="round"/>
+      </svg></div>
+      <div class="band">الاکلنگ</div>
+      <div class="body"><p>الاکلنگ هم یک ماشین ساده است؛ دوستت را با فشارِ کم بالا می‌بری!</p></div>
+    </div>
+  </div>
+  <div class="note">💡 <b>نکته‌ی کاوشگر:</b> ماشین ساده نیرو را از هیچ به وجود نمی‌آورد؛ فقط کمک می‌کند با
+  <b>نیروی کمتر</b> یا در <b>جهتِ راحت‌تر</b> کار را انجام دهیم. قیچی، فرغون و الاکلنگ هر سه یک خانواده‌اند: خانواده‌ی <b>اهرم‌ها</b>!</div>
+</section>
+
+<section id="parts">
+  <div class="sec-head">
+    <span class="num" style="background:var(--teal)">۲</span>
+    <h2>اهرم و سه بخشِ مهمش</h2>
+    <p>هر اهرم یک میله‌ی سخت است که دورِ یک نقطه می‌چرخد. روی دکمه‌ها بزن تا هر بخش را بشناسی.</p>
+  </div>
+  <div class="big-card">
+    <svg class="diagram" viewBox="0 0 680 310" role="img" aria-label="نمودار اهرم با سه بخش: تکیه‌گاه، نیروی محرک و جسم">
+      <rect x="30" y="266" width="620" height="10" rx="5" fill="#d8c9a8"/>
+      <g class="hl" id="gBar">
+        <rect x="70" y="196" width="540" height="22" rx="11" fill="#f2b04a"/>
+        <text x="450" y="242" text-anchor="middle" fill="#9a5b06" font-size="18" class="lbl">میله‌ی اهرم</text>
+      </g>
+      <g class="hl" id="gLoad">
+        <rect x="88" y="122" width="104" height="76" rx="12" fill="#d6336c"/>
+        <text x="140" y="158" text-anchor="middle" fill="#fff" font-size="21" class="lbl">جسم (بار)</text>
+        <text x="140" y="100" text-anchor="middle" fill="#d6336c" font-size="17" class="lbl">می‌خواهیم بلندش کنیم</text>
+        <path d="M140 198 L140 214" stroke="#d6336c" stroke-width="6"/>
+        <path d="M128 204 L140 218 L152 204" fill="none" stroke="#d6336c" stroke-width="6" stroke-linejoin="round"/>
+      </g>
+      <g class="hl" id="gFulcrum">
+        <path d="M300 196 L256 266 L344 266 Z" fill="#0e9594"/>
+        <circle cx="300" cy="200" r="10" fill="#0a7372"/>
+        <text x="300" y="248" text-anchor="middle" fill="#fff" font-size="19" class="lbl">تکیه‌گاه</text>
+      </g>
+      <g class="hl" id="gEffort">
+        <path d="M560 84 L560 168" stroke="#f2991f" stroke-width="10" stroke-linecap="round"/>
+        <path d="M540 144 L560 172 L580 144" fill="none" stroke="#f2991f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="560" cy="60" r="22" fill="#ffd9b3" stroke="#e0a05a" stroke-width="3"/>
+        <path d="M540 48 q20 -22 40 0" fill="none" stroke="#5b3a29" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="552" cy="58" r="3.2" fill="#263238"/><circle cx="568" cy="58" r="3.2" fill="#263238"/>
+        <path d="M551 69 q9 7 18 0" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+        <text x="560" y="24" text-anchor="middle" fill="#c97a0e" font-size="20" class="lbl">نیروی محرک</text>
+      </g>
+      <path d="M140 282 L300 282" stroke="#d6336c" stroke-width="4" stroke-dasharray="8 6"/>
+      <text x="220" y="304" text-anchor="middle" fill="#d6336c" font-size="15.5" class="lbl">فاصله‌ی جسم تا تکیه‌گاه</text>
+      <path d="M300 282 L560 282" stroke="#f2991f" stroke-width="4" stroke-dasharray="8 6"/>
+      <text x="430" y="304" text-anchor="middle" fill="#c97a0e" font-size="15.5" class="lbl">فاصله‌ی نیرو تا تکیه‌گاه</text>
+    </svg>
+    <div class="part-btns">
+      <button class="part-btn" data-part="fulcrum">🟢 تکیه‌گاه</button>
+      <button class="part-btn" data-part="effort">🟠 نیروی محرک</button>
+      <button class="part-btn" data-part="load">🩷 جسم (بار)</button>
+    </div>
+    <p class="part-info" id="partInfo">روی هر دکمه بزن تا آن بخش در شکل روشن شود و کارش را بخوانی. 👆</p>
+  </div>
+</section>
+
+<section id="sim">
+  <div class="sec-head">
+    <span class="num" style="background:var(--orange)">۳</span>
+    <h2>شبیه‌ساز اهرم؛ خودت آزمایش کن!</h2>
+    <p>تکیه‌گاه را جابه‌جا کن، بار و نیرو را عوض کن و ببین چه اتفاقی می‌افتد.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" id="tabLift">🏋️ بلند کردن بار سنگین</button>
+    <button class="tab" id="tabSeesaw">🎠 الاکلنگ و تعادل</button>
+  </div>
+
+  <!-- LIFT SIM -->
+  <div class="big-card" id="liftPanel">
+    <div class="sim-scene">
+      <svg class="diagram" viewBox="0 0 680 320" role="img" aria-label="شبیه‌ساز اهرم">
+        <rect x="24" y="292" width="632" height="10" rx="5" fill="#d8c9a8"/>
+        <g id="liftPlank" style="transform-origin:300px 238px;transition:transform 1s cubic-bezier(.34,1.4,.64,1)">
+          <rect x="60" y="226" width="560" height="22" rx="11" fill="#f2b04a"/>
+          <g id="liftLoad">
+            <rect x="78" y="150" width="104" height="78" rx="12" fill="#d6336c"/>
+            <text x="130" y="184" text-anchor="middle" fill="#fff" font-size="20" class="lbl">بار</text>
+            <text x="130" y="212" text-anchor="middle" fill="#ffd9e8" font-size="18" class="lbl" id="liftLoadTxt">۶۰ کیلوگرم</text>
+          </g>
+          <circle cx="585" cy="188" r="22" fill="#ffd9b3" stroke="#e0a05a" stroke-width="3"/>
+          <path d="M565 176 q20 -22 40 0" fill="none" stroke="#5b3a29" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="577" cy="186" r="3.2" fill="#263238"/><circle cx="593" cy="186" r="3.2" fill="#263238"/>
+          <path id="liftMouth" d="M576 197 q9 7 18 0" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+          <path d="M585 210 L585 228" stroke="#e0a05a" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <g id="liftFulcrum">
+          <path d="M300 238 L258 292 L342 292 Z" fill="#0e9594"/>
+          <circle cx="300" cy="240" r="9" fill="#0a7372"/>
+          <text x="300" y="284" text-anchor="middle" fill="#fff" font-size="17" class="lbl">تکیه‌گاه</text>
+        </g>
+        <g id="liftArrow">
+          <path d="M585 96 L585 150" stroke="#f2991f" stroke-width="10" stroke-linecap="round"/>
+          <path d="M565 128 L585 156 L605 128" fill="none" stroke="#f2991f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="585" y="80" text-anchor="middle" fill="#c97a0e" font-size="19" class="lbl">نیروی تو</text>
+        </g>
+        <text x="130" y="128" text-anchor="middle" fill="#d6336c" font-size="18" class="lbl">جسم (بار)</text>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label>جای تکیه‌گاه <span class="val" id="fulVal">وسط میله</span></label>
+        <input type="range" id="fulRange" min="150" max="470" value="300" step="5" aria-label="جای تکیه‌گاه">
+        <small>به سمت بار ببرش تا کار آسان‌تر شود؛ امتحان کن!</small>
+      </div>
+      <div class="ctrl">
+        <label>جرم بار <span class="val" id="loadVal">۶۰ کیلوگرم</span></label>
+        <input type="range" id="loadRange" min="10" max="100" value="60" step="5" aria-label="جرم بار">
+        <small>بار سنگین‌تر، نیروی بیشتری می‌خواهد.</small>
+      </div>
+      <div class="ctrl">
+        <label>نیروی تو <span class="val" id="effVal">۴۰</span></label>
+        <input type="range" id="effRange" min="5" max="100" value="40" step="1" aria-label="نیروی محرک">
+        <small>یعنی زورت تقریباً به اندازه‌ی بلند کردنِ چند کیلوگرم است.</small>
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="ro ro-need">نیروی لازم برای بلند کردن بار<span class="big" id="needVal">؟</span></div>
+      <div class="ro ro-have">نیروی تو<span class="big" id="haveVal">۴۰</span></div>
+      <div class="ro ro-state">وضعیت اهرم<span class="big" id="stateVal">آماده‌ی فشار!</span></div>
+    </div>
+
+    <div class="sim-actions">
+      <button class="btn btn-orange" id="pushBtn">💪 فشار بده!</button>
+      <button class="btn btn-ghost" id="liftReset">از اول</button>
+    </div>
+    <p class="feedback" id="liftFeedback"></p>
+
+    <div class="challenge">
+      <h3>🏆 چالش کاوشگر: بارِ ۸۰ کیلویی!</h3>
+      <p>بار را روی <b>۸۰ کیلوگرم</b> بگذار. زورِ تو حداکثر <b>۲۰</b> است.
+      فقط با جابه‌جا کردنِ تکیه‌گاه، بار را بلند کن! اگر موفق شدی، ستاره می‌گیری ⭐</p>
+      <div class="sim-actions">
+        <button class="btn btn-teal" id="challengeBtn">شروع چالش</button>
+      </div>
+      <p class="feedback" id="challengeFeedback"></p>
+    </div>
+  </div>
+
+  <!-- SEESAW SIM -->
+  <div class="big-card hidden" id="seesawPanel">
+    <div class="sim-scene">
+      <svg class="diagram" viewBox="0 0 680 320" role="img" aria-label="الاکلنگ و تعادل">
+        <rect x="24" y="292" width="632" height="10" rx="5" fill="#d8c9a8"/>
+        <g id="seesawPlank" style="transform-origin:340px 216px;transition:transform 1s cubic-bezier(.34,1.3,.64,1)">
+          <rect x="70" y="204" width="540" height="22" rx="11" fill="#2a6f97"/>
+          <g id="kidL">
+            <circle cx="140" cy="150" r="24" fill="#ffd9b3" stroke="#e0a05a" stroke-width="3"/>
+            <path d="M118 136 q22 -24 44 0" fill="none" stroke="#3a2a20" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="131" cy="148" r="3.4" fill="#263238"/><circle cx="149" cy="148" r="3.4" fill="#263238"/>
+            <path d="M131 160 q9 8 18 0" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+            <path d="M140 174 L140 206" stroke="#d6336c" stroke-width="13" stroke-linecap="round"/>
+            <text x="140" y="112" text-anchor="middle" fill="#d6336c" font-size="18" class="lbl" id="kidLTxt">۳۰ کیلوگرم</text>
+          </g>
+          <g id="kidR">
+            <circle cx="540" cy="150" r="24" fill="#ffe3c2" stroke="#e0a05a" stroke-width="3"/>
+            <path d="M518 136 q22 -24 44 0" fill="none" stroke="#7a4a21" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="531" cy="148" r="3.4" fill="#263238"/><circle cx="549" cy="148" r="3.4" fill="#263238"/>
+            <path d="M531 160 q9 8 18 0" fill="none" stroke="#263238" stroke-width="3" stroke-linecap="round"/>
+            <path d="M540 174 L540 206" stroke="#0e9594" stroke-width="13" stroke-linecap="round"/>
+            <text x="540" y="112" text-anchor="middle" fill="#0a7372" font-size="18" class="lbl" id="kidRTxt">۳۰ کیلوگرم</text>
+          </g>
+        </g>
+        <path d="M340 216 L298 292 L382 292 Z" fill="#0e9594"/>
+        <circle cx="340" cy="218" r="9" fill="#0a7372"/>
+        <text x="340" y="284" text-anchor="middle" fill="#fff" font-size="17" class="lbl">تکیه‌گاه</text>
+        <text x="340" y="56" text-anchor="middle" fill="#2a6f97" font-size="21" class="lbl" id="seesawState">تعادل! ⚖️</text>
+      </svg>
+    </div>
+    <div class="controls" style="grid-template-columns:repeat(2,1fr)">
+      <div class="ctrl">
+        <label>🩷 جرم دوستِ سمت چپ <span class="val" id="massLVal">۳۰ کیلوگرم</span></label>
+        <input type="range" id="massL" min="15" max="60" value="30" step="1" aria-label="جرم سمت چپ">
+        <label style="margin-top:8px">فاصله‌اش از تکیه‌گاه <span class="val" id="distLVal">زیاد</span></label>
+        <input type="range" id="distL" min="90" max="210" value="200" step="5" aria-label="فاصله سمت چپ">
+        <small>نزدیک‌تر به تکیه‌گاه بنشیند، اثرش کمتر می‌شود.</small>
+      </div>
+      <div class="ctrl">
+        <label>🟢 جرم دوستِ سمت راست <span class="val" id="massRVal">۳۰ کیلوگرم</span></label>
+        <input type="range" id="massR" min="15" max="60" value="30" step="1" aria-label="جرم سمت راست">
+        <label style="margin-top:8px">فاصله‌اش از تکیه‌گاه <span class="val" id="distRVal">زیاد</span></label>
+        <input type="range" id="distR" min="90" max="210" value="200" step="5" aria-label="فاصله سمت راست">
+        <small>سنگین‌تر یا دورتر = سمتش پایین‌تر می‌رود.</small>
+      </div>
+    </div>
+    <p class="feedback" id="seesawFeedback">هر دو هم‌جرم و هم‌فاصله‌اند؛ الاکلنگ در تعادل است! حالا یکی را سنگین‌تر کن و ببین چه می‌شود.</p>
+    <div class="sim-actions">
+      <button class="btn btn-teal" id="seesawChallenge">🎯 چالش تعادل: دوستِ سنگین‌تر را متعادل کن!</button>
+    </div>
+    <p class="feedback" id="seesawChallengeFeedback"></p>
+  </div>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div class="icard c-green">
+      <div class="pic"><svg viewBox="0 0 260 120" width="240" aria-hidden="true">
+        <rect x="14" y="66" width="232" height="14" rx="7" fill="#f2b04a"/>
+        <rect x="22" y="26" width="52" height="42" rx="8" fill="#d6336c"/>
+        <path d="M96 80 L78 112 L114 112 Z" fill="#0e9594"/>
+        <path d="M222 20 L222 52" stroke="#f2991f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M210 40 L222 56 L234 40" fill="none" stroke="#f2991f" stroke-width="7" stroke-linejoin="round"/>
+        <text x="222" y="14" text-anchor="middle" fill="#c97a0e" font-size="15" font-weight="900" font-family="Vazirmatn,Tahoma">نیروی کم</text>
+      </svg></div>
+      <div class="band">تکیه‌گاه نزدیکِ بار = نیروی کمتر ✅</div>
+      <div class="body"><p>هرچه تکیه‌گاه به بار نزدیک‌تر و نیروی تو از تکیه‌گاه دورتر باشد،
+      بار را با <b>نیروی کمتر</b> بلند می‌کنی؛ ولی دستت باید مسیرِ بیشتری را پایین برود.</p></div>
+    </div>
+    <div class="icard c-red">
+      <div class="pic"><svg viewBox="0 0 260 120" width="240" aria-hidden="true">
+        <rect x="14" y="66" width="232" height="14" rx="7" fill="#f2b04a"/>
+        <rect x="22" y="26" width="52" height="42" rx="8" fill="#d6336c"/>
+        <path d="M196 80 L178 112 L214 112 Z" fill="#0e9594"/>
+        <path d="M232 8 L232 52" stroke="#e4572e" stroke-width="9" stroke-linecap="round"/>
+        <path d="M218 38 L232 58 L246 38" fill="none" stroke="#e4572e" stroke-width="9" stroke-linejoin="round"/>
+        <text x="205" y="16" text-anchor="middle" fill="#e4572e" font-size="15" font-weight="900" font-family="Vazirmatn,Tahoma">نیروی زیاد!</text>
+      </svg></div>
+      <div class="band">تکیه‌گاه دور از بار = نیروی بیشتر 😓</div>
+      <div class="body"><p>اگر تکیه‌گاه از بار دور و به دستِ تو نزدیک شود، برای همان بار باید
+      <b>نیروی خیلی بیشتری</b> وارد کنی. پس جای تکیه‌گاه خیلی مهم است!</p></div>
+    </div>
+  </div>
+  <div class="note">🧠 <b>قانون طلایی اهرم:</b> وقتی «جرم × فاصله از تکیه‌گاه» در دو طرف برابر شود، اهرم در <b>تعادل</b> است.
+  برای همین یک بچه‌ی سبک، اگر دورتر بنشیند، می‌تواند دوستِ سنگین‌ترش را روی الاکلنگ متعادل کند!</div>
+</section>
+
+<section id="scale">
+  <div class="sec-head">
+    <span class="num" style="background:var(--purple)">۴</span>
+    <h2>ترازوی ساده؛ یک اهرمِ اندازه‌گیر!</h2>
+    <p>ترازو هم یک اهرم است که تکیه‌گاهش وسط است. وزنه اضافه کن تا دو کفه هم‌سطح شوند و جرمِ جسم را پیدا کنی.</p>
+  </div>
+  <div class="big-card">
+    <div class="sim-scene">
+      <svg class="diagram" viewBox="0 0 680 330" role="img" aria-label="ترازوی دوکفه‌ای">
+        <rect x="24" y="292" width="632" height="14" rx="7" fill="#d8c9a8"/>
+        <path d="M340 96 L340 292" stroke="#7b5ea7" stroke-width="14" stroke-linecap="round"/>
+        <path d="M292 292 L388 292" stroke="#7b5ea7" stroke-width="16" stroke-linecap="round"/>
+        <g id="scaleBeam" style="transform-origin:340px 96px;transition:transform 1s cubic-bezier(.34,1.3,.64,1)">
+          <rect x="90" y="86" width="500" height="18" rx="9" fill="#f2b04a"/>
+          <circle cx="340" cy="95" r="13" fill="#7b5ea7"/>
+          <path d="M120 104 L84 176 M120 104 L156 176" stroke="#9a8a6a" stroke-width="5"/>
+          <path d="M64 176 A56 30 0 0 0 176 176 Z" fill="#2a6f97"/>
+          <g id="scaleObj">
+            <rect x="86" y="118" width="68" height="54" rx="10" fill="#e4572e"/>
+            <text x="120" y="142" text-anchor="middle" fill="#fff" font-size="16" class="lbl" id="objName">کتاب</text>
+            <text x="120" y="164" text-anchor="middle" fill="#ffe0d1" font-size="17" class="lbl">؟</text>
+          </g>
+          <path d="M560 104 L524 176 M560 104 L596 176" stroke="#9a8a6a" stroke-width="5"/>
+          <path d="M504 176 A56 30 0 0 0 616 176 Z" fill="#0e9594"/>
+          <g id="scaleWeights"></g>
+        </g>
+        <text x="120" y="52" text-anchor="middle" fill="#e4572e" font-size="19" class="lbl">جسم</text>
+        <text x="560" y="52" text-anchor="middle" fill="#0a7372" font-size="19" class="lbl">وزنه‌ها</text>
+        <text x="340" y="70" text-anchor="middle" fill="#7b5ea7" font-size="17" class="lbl">تکیه‌گاه</text>
+      </svg>
+    </div>
+    <div class="readout">
+      <div class="ro ro-need">جرم جسم<span class="big" id="objMassVal">؟</span></div>
+      <div class="ro ro-have">مجموع وزنه‌های تو<span class="big" id="weightsSum">۰</span></div>
+      <div class="ro ro-state">وضعیت ترازو<span class="big" id="scaleState">وزنه اضافه کن</span></div>
+    </div>
+    <div class="weight-btns">
+      <button class="wbtn" style="background:var(--teal)" data-w="1">+ وزنه‌ی ۱</button>
+      <button class="wbtn" style="background:var(--blue)" data-w="2">+ وزنه‌ی ۲</button>
+      <button class="wbtn" style="background:var(--pink)" data-w="5">+ وزنه‌ی ۵</button>
+      <button class="wbtn" style="background:#8a7a5c" id="wUndo">↩ برداشتن آخرین وزنه</button>
+      <button class="wbtn" style="background:var(--purple)" id="wNew">🔀 جسم تازه</button>
+    </div>
+    <p class="feedback" id="scaleFeedback">واحدها «وزنه» هستند؛ مثلاً اگر با ۷ وزنه متعادل شد، جرم جسم ۷ واحد است.</p>
+  </div>
+  <div class="note">⚖️ <b>یادمان باشد:</b> وقتی دو کفه‌ی ترازو هم‌سطح می‌شوند، جرمِ دو طرف <b>برابر</b> است؛
+  پس مجموعِ وزنه‌ها همان جرمِ جسم است. به همین دلیل ترازو جرم را اندازه می‌گیرد.</div>
+</section>
+
+<section id="types">
+  <div class="sec-head">
+    <span class="num" style="background:var(--pink)">۵</span>
+    <h2>سه نوع اهرم؛ چه چیزی وسط است؟</h2>
+    <p>اهرم‌ها را از روی اینکه کدام بخش وسط قرار گرفته، به سه نوع تقسیم می‌کنیم.
+    روی اسم هر وسیله بزن تا جای سه بخشش را ببینی.</p>
+  </div>
+  <div class="grid g3">
+    <div class="icard c-teal">
+      <div class="pic" style="flex-direction:column;gap:8px">
+        <div class="order">
+          <span class="dot d-l">جسم</span><span class="bar"></span>
+          <span class="dot d-f">تکیه‌گاه</span><span class="bar"></span>
+          <span class="dot d-e">نیرو</span>
+        </div>
+        <svg viewBox="0 0 220 96" width="210" aria-hidden="true">
+          <rect x="12" y="52" width="196" height="13" rx="6" fill="#f2b04a"/>
+          <path d="M110 65 L92 92 L128 92 Z" fill="#0e9594"/>
+          <rect x="18" y="22" width="40" height="32" rx="7" fill="#d6336c"/>
+          <path d="M188 14 L188 42" stroke="#f2991f" stroke-width="7" stroke-linecap="round"/>
+          <path d="M177 32 L188 46 L199 32" fill="none" stroke="#f2991f" stroke-width="7" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="band">اهرم نوع اول<br>تکیه‌گاه وسط است</div>
+      <div class="body">
+        <p>تکیه‌گاه بین جسم و نیرو قرار می‌گیرد.</p>
+        <div class="ex-chips">
+          <button class="chip ex-chip" data-ex="seesaw">الاکلنگ</button>
+          <button class="chip ex-chip" data-ex="scissors">قیچی</button>
+          <button class="chip ex-chip" data-ex="pliers">انبر</button>
+        </div>
+      </div>
+    </div>
+    <div class="icard c-orange">
+      <div class="pic" style="flex-direction:column;gap:8px">
+        <div class="order">
+          <span class="dot d-f">تکیه‌گاه</span><span class="bar"></span>
+          <span class="dot d-l">جسم</span><span class="bar"></span>
+          <span class="dot d-e">نیرو</span>
+        </div>
+        <svg viewBox="0 0 220 96" width="210" aria-hidden="true">
+          <rect x="12" y="52" width="196" height="13" rx="6" fill="#f2b04a"/>
+          <path d="M34 65 L16 92 L52 92 Z" fill="#0e9594"/>
+          <rect x="90" y="22" width="40" height="32" rx="7" fill="#d6336c"/>
+          <path d="M188 52 L188 24" stroke="#f2991f" stroke-width="7" stroke-linecap="round"/>
+          <path d="M177 34 L188 18 L199 34" fill="none" stroke="#f2991f" stroke-width="7" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="band">اهرم نوع دوم<br>جسم وسط است</div>
+      <div class="body">
+        <p>جسم بین تکیه‌گاه و نیروست؛ همیشه با نیروی کمتر کار می‌کند.</p>
+        <div class="ex-chips">
+          <button class="chip ex-chip" data-ex="wheelbarrow">فرغون</button>
+          <button class="chip ex-chip" data-ex="nutcracker">فندق‌شکن</button>
+          <button class="chip ex-chip" data-ex="opener">درِ بطری‌بازکن</button>
+        </div>
+      </div>
+    </div>
+    <div class="icard c-pink">
+      <div class="pic" style="flex-direction:column;gap:8px">
+        <div class="order">
+          <span class="dot d-f">تکیه‌گاه</span><span class="bar"></span>
+          <span class="dot d-e">نیرو</span><span class="bar"></span>
+          <span class="dot d-l">جسم</span>
+        </div>
+        <svg viewBox="0 0 220 96" width="210" aria-hidden="true">
+          <rect x="12" y="52" width="196" height="13" rx="6" fill="#f2b04a"/>
+          <path d="M34 65 L16 92 L52 92 Z" fill="#0e9594"/>
+          <path d="M110 52 L110 24" stroke="#f2991f" stroke-width="7" stroke-linecap="round"/>
+          <path d="M99 34 L110 18 L121 34" fill="none" stroke="#f2991f" stroke-width="7" stroke-linejoin="round"/>
+          <rect x="164" y="22" width="40" height="32" rx="7" fill="#d6336c"/>
+        </svg>
+      </div>
+      <div class="band">اهرم نوع سوم<br>نیرو وسط است</div>
+      <div class="body">
+        <p>نیروی محرک بین تکیه‌گاه و جسم است؛ نیروی بیشتری می‌خواهد ولی حرکت را سریع‌تر و دقیق‌تر می‌کند.</p>
+        <div class="ex-chips">
+          <button class="chip ex-chip" data-ex="tweezers">موچین</button>
+          <button class="chip ex-chip" data-ex="broom">جارو</button>
+          <button class="chip ex-chip" data-ex="icetongs">انبرک یخ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="ex-info" id="exInfo">👆 روی اسم یک وسیله بزن؛ مثلاً «فرغون»؛ تا بگویم تکیه‌گاه، نیرو و جسمش کجاست.</p>
+  <div class="note">🎣 <b>بدن ما هم اهرم دارد!</b> وقتی چیزی را با دست بلند می‌کنیم، آرنج مثل تکیه‌گاه است،
+  ماهیچه نیرو وارد می‌کند و جسم در دستمان است؛ یعنی بازوی ما یک اهرم نوع سوم است!</div>
+</section>
+
+<section id="game">
+  <div class="sec-head">
+    <span class="num" style="background:var(--green)">۶</span>
+    <h2>بازی «کدام نوع اهرم؟» 🎲</h2>
+    <p>به وسیله نگاه کن، راهنمایی را بخوان و نوع اهرمش را انتخاب کن. اشتباه کردی؟ اشکالی ندارد؛ راهنمایی می‌گیری و دوباره تلاش می‌کنی!</p>
+  </div>
+  <div class="progress"><i id="gameProgress"></i></div>
+  <p class="score-line" id="gameScore">امتیاز: ۰ از ۸</p>
+  <div class="game-card" id="gameCard">
+    <div class="game-pic">
+      <div id="gameSvg"></div>
+      <div class="tool-name" id="gameName"></div>
+      <div class="tool-hint" id="gameHint"></div>
+    </div>
+    <div class="choice-row">
+      <button class="choice" data-type="1">نوع اول<br><small>تکیه‌گاه وسط</small></button>
+      <button class="choice" data-type="2">نوع دوم<br><small>جسم وسط</small></button>
+      <button class="choice" data-type="3">نوع سوم<br><small>نیرو وسط</small></button>
+    </div>
+    <p class="feedback" id="gameFeedback"></p>
+    <div class="sim-actions">
+      <button class="btn btn-teal hidden" id="gameNext">وسیله‌ی بعدی ⬅</button>
+      <button class="btn btn-ghost hidden" id="gameRestart">🔁 بازی دوباره</button>
+    </div>
+  </div>
+</section>
+
+<section id="experiment">
+  <div class="sec-head">
+    <span class="num" style="background:var(--purple)">۷</span>
+    <h2>آزمایش خانگی امن 🔬</h2>
+    <p>با یک خط‌کش و یک مداد، اهرمِ خودت را بساز و قانونش را با چشم ببین.</p>
+  </div>
+  <div class="grid g3">
+    <div class="icard c-purple">
+      <div class="pic" style="flex-direction:column">
+        <span class="step-num">۱</span>
+        <svg viewBox="0 0 220 90" width="200" aria-hidden="true">
+          <rect x="14" y="44" width="192" height="14" rx="6" fill="#f2b04a"/>
+          <circle cx="110" cy="68" r="11" fill="#7b5ea7"/>
+          <rect x="24" y="16" width="42" height="30" rx="6" fill="#d6336c"/>
+        </svg>
+      </div>
+      <div class="band">اهرم را بساز</div>
+      <div class="body"><p>مداد را زیر وسطِ خط‌کش بگذار تا تکیه‌گاه شود. یک کتاب کوچک را یک سرِ خط‌کش بگذار.</p></div>
+    </div>
+    <div class="icard c-blue">
+      <div class="pic" style="flex-direction:column">
+        <span class="step-num">۲</span>
+        <svg viewBox="0 0 220 90" width="200" aria-hidden="true">
+          <rect x="14" y="44" width="192" height="14" rx="6" fill="#f2b04a"/>
+          <circle cx="66" cy="68" r="11" fill="#7b5ea7"/>
+          <rect x="24" y="16" width="42" height="30" rx="6" fill="#d6336c"/>
+          <path d="M196 8 L196 36" stroke="#f2991f" stroke-width="7" stroke-linecap="round"/>
+          <path d="M185 26 L196 40 L207 26" fill="none" stroke="#f2991f" stroke-width="7" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="band">تکیه‌گاه را به کتاب نزدیک کن</div>
+      <div class="body"><p>مداد را به سمت کتاب ببر و سرِ دیگر خط‌کش را فشار بده. کتاب چقدر راحت بلند می‌شود؟</p></div>
+    </div>
+    <div class="icard c-teal">
+      <div class="pic" style="flex-direction:column">
+        <span class="step-num">۳</span>
+        <svg viewBox="0 0 220 90" width="200" aria-hidden="true">
+          <rect x="14" y="44" width="192" height="14" rx="6" fill="#f2b04a"/>
+          <circle cx="164" cy="68" r="11" fill="#7b5ea7"/>
+          <rect x="24" y="16" width="42" height="30" rx="6" fill="#d6336c"/>
+          <path d="M196 8 L196 36" stroke="#e4572e" stroke-width="9" stroke-linecap="round"/>
+          <path d="M183 24 L196 42 L209 24" fill="none" stroke="#e4572e" stroke-width="9" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="band">حالا تکیه‌گاه را دور کن</div>
+      <div class="body"><p>مداد را از کتاب دور و به دستت نزدیک کن. حالا فشار دادن سخت‌تر شد یا آسان‌تر؟ نتیجه را در دفترت بنویس.</p></div>
+    </div>
+  </div>
+  <div class="note">🛟 <b>ایمنی:</b> فقط از کتاب و وسایل سبک استفاده کن و آزمایش را روی میز انجام بده؛
+  هیچ‌وقت زیر بار سنگین دستت را نگذار.</div>
+</section>
+
+<section id="summary">
+  <div class="sec-head">
+    <span class="num" style="background:var(--blue)">۸</span>
+    <h2>جمع‌بندی در یک نگاه 📌</h2>
+    <p>این جدول را خوب به خاطر بسپار؛ در آزمون هم از همین‌ها می‌پرسیم!</p>
+  </div>
+  <table class="sum">
+    <thead>
+      <tr>
+        <th style="background:var(--blue)">نوع اهرم</th>
+        <th style="background:var(--teal)">چه چیزی وسط است؟</th>
+        <th style="background:var(--orange)">مثال‌ها</th>
+        <th style="background:var(--pink)">نکته</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-h="نوع اهرم"><b>نوع اول</b></td>
+        <td data-h="وسط">🟢 تکیه‌گاه</td>
+        <td data-h="مثال‌ها">الاکلنگ، قیچی، انبر، ترازو</td>
+        <td data-h="نکته">جهت نیرو را عوض می‌کند؛ یک سر پایین، سر دیگر بالا!</td>
+      </tr>
+      <tr>
+        <td data-h="نوع اهرم"><b>نوع دوم</b></td>
+        <td data-h="وسط">🩷 جسم (بار)</td>
+        <td data-h="مثال‌ها">فرغون، فندق‌شکن، درِ بطری‌بازکن</td>
+        <td data-h="نکته">همیشه با نیروی کمتر از وزن بار کار می‌کند.</td>
+      </tr>
+      <tr>
+        <td data-h="نوع اهرم"><b>نوع سوم</b></td>
+        <td data-h="وسط">🟠 نیروی محرک</td>
+        <td data-h="مثال‌ها">موچین، جارو، انبرک یخ، بازوی انسان</td>
+        <td data-h="نکته">نیروی بیشتری می‌خواهد، ولی حرکت سریع‌تر و دقیق‌تر است.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="quiz">
+  <div class="sec-head">
+    <span class="num" style="background:var(--red)">۹</span>
+    <h2>آزمون کاوشگران 🏅</h2>
+    <p>۱۰ سؤال؛ برای هر پاسخ درست ستاره می‌گیری. اگر اشتباه کردی، راهنمایی را بخوان و دوباره تلاش کن.</p>
+  </div>
+  <div class="progress"><i id="quizProgress"></i></div>
+  <p class="score-line" id="quizScore">سؤال ۱ از ۱۰</p>
+  <div class="big-card game-card" id="quizCard">
+    <p class="q-text" id="qText"></p>
+    <div class="q-opts" id="qOpts"></div>
+    <p class="feedback" id="qFeedback"></p>
+    <div class="sim-actions">
+      <button class="btn btn-teal hidden" id="qNext">سؤال بعدی ⬅</button>
+    </div>
+  </div>
+  <div class="big-card game-card hidden" id="quizFinal"></div>
+</section>
+
+<footer>
+  <p>آفرین کاوشگران پنجم! حالا هرجا اهرمی دیدید، سه بخشش را پیدا کنید. 🔍</p>
+  <span class="credit">تهیه شده توسط دبیر علوم رویا صحاف نائینی</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function fa(n){return String(n).replace(/[0-9]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- sound ---------- */
+var audioCtx=null, muted=false;
+function tone(freq,dur,delay,type){
+  if(muted)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    var t=audioCtx.currentTime+(delay||0);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.18,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(t);o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function sndGood(){tone(660,.16,0);tone(880,.2,.12);tone(1320,.28,.24)}
+function sndTry(){tone(330,.18,0,"triangle");tone(262,.24,.14,"triangle")}
+function sndClick(){tone(520,.08,0,"triangle")}
+$("muteBtn").addEventListener("click",function(){
+  muted=!muted;this.textContent=muted?"🔇":"🔊";
+  if(!muted)sndClick();
+});
+
+/* ---------- stars + confetti ---------- */
+var stars=0, starKeys={};
+function addStar(key){
+  if(starKeys[key])return;
+  starKeys[key]=true;stars++;
+  $("starCount").textContent=fa(stars);
+}
+function confetti(){
+  var box=document.createElement("div");box.className="confetti";
+  var colors=["#0e9594","#f2991f","#d6336c","#2a6f97","#43aa5b","#f2c94c"];
+  for(var i=0;i<70;i++){
+    var p=document.createElement("i");
+    p.style.left=(Math.random()*100)+"%";
+    p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    p.style.animationDelay=(Math.random()*0.5)+"s";
+    p.style.transform="rotate("+(Math.random()*360)+"deg)";
+    box.appendChild(p);
+  }
+  document.body.appendChild(box);
+  setTimeout(function(){box.remove()},3800);
+}
+
+/* ---------- hero gentle motion ---------- */
+var heroUp=false;
+setInterval(function(){
+  heroUp=!heroUp;
+  $("heroPlank").style.transform=heroUp?"rotate(-4deg)":"rotate(1.5deg)";
+},2600);
+$("heroPlank").style.transform="rotate(1.5deg)";
+
+/* ---------- parts explorer ---------- */
+var partData={
+  fulcrum:{g:"gFulcrum",txt:"🟢 <b>تکیه‌گاه:</b> نقطه‌ی ثابتی که میله دورِ آن می‌چرخد؛ مثل لولا یا پایه‌ی الاکلنگ. جایش را عوض کنی، آسانیِ کار عوض می‌شود!"},
+  effort:{g:"gEffort",txt:"🟠 <b>نیروی محرک:</b> نیرویی که ما وارد می‌کنیم تا کار انجام شود؛ مثل فشارِ دستِ تو روی سرِ میله."},
+  load:{g:"gLoad",txt:"🩷 <b>جسم (بار):</b> همان چیزی که می‌خواهیم بلندش کنیم یا حرکتش دهیم؛ نیروی مقاومِ آن جلوی ما می‌ایستد."}
+};
+document.querySelectorAll(".part-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    sndClick();
+    document.querySelectorAll(".part-btn").forEach(function(b){b.classList.remove("on")});
+    btn.classList.add("on");
+    var key=btn.getAttribute("data-part");
+    ["gFulcrum","gEffort","gLoad","gBar"].forEach(function(id){
+      $(id).classList.toggle("dim",id!==partData[key].g);
+    });
+    $("partInfo").innerHTML=partData[key].txt;
+  });
+});
+
+/* ---------- tabs ---------- */
+$("tabLift").addEventListener("click",function(){
+  sndClick();
+  this.classList.add("on");$("tabSeesaw").classList.remove("on");
+  $("liftPanel").classList.remove("hidden");$("seesawPanel").classList.add("hidden");
+});
+$("tabSeesaw").addEventListener("click",function(){
+  sndClick();
+  this.classList.add("on");$("tabLift").classList.remove("on");
+  $("seesawPanel").classList.remove("hidden");$("liftPanel").classList.add("hidden");
+});
+
+/* ---------- lift simulator ---------- */
+var LOAD_X=130, EFF_X=585;
+var challengeActive=false;
+function liftValues(){
+  var fx=+$("fulRange").value, load=+$("loadRange").value, eff=+$("effRange").value;
+  var loadArm=fx-LOAD_X, effArm=EFF_X-fx;
+  var need=load*loadArm/effArm;
+  return {fx:fx,load:load,eff:eff,need:need,loadArm:loadArm,effArm:effArm};
+}
+function liftRender(resetAngle){
+  var v=liftValues();
+  $("liftFulcrum").setAttribute("transform","translate("+(v.fx-300)+",0)");
+  var plank=$("liftPlank");
+  plank.style.transformOrigin=v.fx+"px 238px";
+  if(resetAngle!==false)plank.style.transform="rotate(3deg)";
+  $("liftLoadTxt").textContent=fa(v.load)+" کیلوگرم";
+  $("loadVal").textContent=fa(v.load)+" کیلوگرم";
+  $("effVal").textContent=fa(v.eff);
+  $("haveVal").textContent=fa(v.eff);
+  var posTxt=v.fx<230?"نزدیک بار ✅":(v.fx>400?"نزدیک دست تو 😓":"وسط میله");
+  $("fulVal").textContent=posTxt;
+  $("needVal").textContent="حدود "+fa(Math.round(v.need));
+  $("stateVal").textContent="آماده‌ی فشار!";
+  $("liftMouth").setAttribute("d","M576 197 q9 7 18 0");
+  return v;
+}
+["fulRange","loadRange","effRange"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    liftRender(true);
+    $("liftFeedback").textContent="";
+    $("liftFeedback").className="feedback";
+  });
+});
+$("pushBtn").addEventListener("click",function(){
+  var v=liftValues(), plank=$("liftPlank"), fb=$("liftFeedback");
+  plank.style.transformOrigin=v.fx+"px 238px";
+  if(v.eff>=v.need){
+    plank.style.transform="rotate(-7deg)";
+    $("stateVal").textContent="بار بلند شد! 🎉";
+    $("liftMouth").setAttribute("d","M574 196 q11 10 22 0");
+    fb.className="feedback good";
+    fb.textContent="آفرین کاوشگر! با نیروی "+fa(v.eff)+" بارِ "+fa(v.load)+" کیلوگرمی را بلند کردی؛ چون تکیه‌گاه به بار نزدیک و نیرو از آن دور است. 💪";
+    sndGood();
+    if(challengeActive&&v.load===80&&v.eff<=20){
+      challengeActive=false;
+      $("effRange").max=100;
+      addStar("challenge");confetti();
+      var cf=$("challengeFeedback");
+      cf.className="feedback good";
+      cf.textContent="🏆 چالش را بردی! بار ۸۰ کیلویی را با نیروی حداکثر ۲۰ بلند کردی. یک ستاره گرفتی ⭐";
+    }
+  }else{
+    var ratio=v.eff/v.need;
+    plank.style.transform="rotate("+(3-4*ratio).toFixed(2)+"deg)";
+    $("stateVal").textContent="هنوز بلند نشد 😓";
+    $("liftMouth").setAttribute("d","M576 201 q9 -6 18 0");
+    fb.className="feedback try";
+    fb.textContent="نزدیک شدی ولی زورت نرسید! نیروی لازم حدود "+fa(Math.round(v.need))+" است. راهنمایی: تکیه‌گاه را به بار نزدیک‌تر کن یا نیروی بیشتری بده و دوباره تلاش کن. 🌱";
+    sndTry();
+  }
+});
+$("liftReset").addEventListener("click",function(){
+  sndClick();challengeActive=false;
+  $("fulRange").value=300;$("loadRange").value=60;
+  $("effRange").max=100;$("effRange").value=40;
+  liftRender(true);
+  $("liftFeedback").textContent="";$("challengeFeedback").textContent="";
+});
+$("challengeBtn").addEventListener("click",function(){
+  sndClick();challengeActive=true;
+  $("loadRange").value=80;
+  $("effRange").max=20;
+  if(+$("effRange").value>20)$("effRange").value=20;
+  $("fulRange").value=380;
+  liftRender(true);
+  var cf=$("challengeFeedback");
+  cf.className="feedback";
+  cf.textContent="چالش شروع شد! بار ۸۰ کیلوگرم است و نیروی تو حداکثر ۲۰. تکیه‌گاه را جابه‌جا کن و «فشار بده» را بزن. 🎯";
+  $("liftFeedback").textContent="";
+});
+liftRender(true);
+
+/* ---------- seesaw simulator ---------- */
+var seesawChallengeOn=false;
+function distWord(d){return d>=185?"زیاد":(d>=140?"متوسط":"کم (نزدیک تکیه‌گاه)")}
+function seesawRender(){
+  var mL=+$("massL").value,mR=+$("massR").value;
+  var dL=+$("distL").value,dR=+$("distR").value;
+  $("kidL").setAttribute("transform","translate("+(200-dL)+",0)");
+  $("kidR").setAttribute("transform","translate("+(dR-200)+",0)");
+  $("kidLTxt").textContent=fa(mL)+" کیلوگرم";
+  $("kidRTxt").textContent=fa(mR)+" کیلوگرم";
+  $("massLVal").textContent=fa(mL)+" کیلوگرم";
+  $("massRVal").textContent=fa(mR)+" کیلوگرم";
+  $("distLVal").textContent=distWord(dL);
+  $("distRVal").textContent=distWord(dR);
+  var tL=mL*dL,tR=mR*dR,diff=tR-tL;
+  var angle=Math.max(-11,Math.min(11,diff/ Math.max(tL,tR) *16));
+  var balanced=Math.abs(diff)<=Math.max(tL,tR)*0.03;
+  if(balanced)angle=0;
+  $("seesawPlank").style.transform="rotate("+angle.toFixed(2)+"deg)";
+  var st=$("seesawState"),fb=$("seesawFeedback");
+  if(balanced){
+    st.textContent="تعادل! ⚖️";
+    fb.className="feedback good";
+    fb.textContent="آفرین! «جرم × فاصله» در دو طرف برابر شد و الاکلنگ در تعادل ایستاد. 🎉";
+    if(seesawChallengeOn){
+      seesawChallengeOn=false;
+      $("massL").disabled=false;$("massR").disabled=false;
+      addStar("seesaw");confetti();sndGood();
+      var cf=$("seesawChallengeFeedback");
+      cf.className="feedback good";
+      cf.textContent="🏆 چالش تعادل را بردی! دوست سنگین‌تر نزدیک‌تر به تکیه‌گاه نشست و تعادل برقرار شد. یک ستاره گرفتی ⭐";
+    }
+  }else if(diff>0){
+    st.textContent="سمت راست پایین رفت ⬇";
+    fb.className="feedback";
+    fb.textContent="سمت راست سنگین‌تر اثر می‌کند. برای تعادل: دوست راست را به تکیه‌گاه نزدیک‌تر کن یا دوست چپ را دورتر بنشان.";
+  }else{
+    st.textContent="سمت چپ پایین رفت ⬇";
+    fb.className="feedback";
+    fb.textContent="سمت چپ سنگین‌تر اثر می‌کند. برای تعادل: دوست چپ را به تکیه‌گاه نزدیک‌تر کن یا دوست راست را دورتر بنشان.";
+  }
+}
+["massL","massR","distL","distR"].forEach(function(id){
+  $(id).addEventListener("input",seesawRender);
+});
+$("seesawChallenge").addEventListener("click",function(){
+  sndClick();seesawChallengeOn=true;
+  $("massL").value=50;$("massR").value=30;
+  $("distL").value=200;$("distR").value=200;
+  $("massL").disabled=true;$("massR").disabled=true;
+  seesawRender();
+  var cf=$("seesawChallengeFeedback");
+  cf.className="feedback";
+  cf.textContent="دوست سمت چپ ۵۰ کیلو و سمت راست ۳۰ کیلو است و جرم‌ها قفل شده‌اند! فقط با جابه‌جا کردنِ فاصله‌ها تعادل بساز. 🎯";
+});
+seesawRender();
+
+/* ---------- balance scale ---------- */
+var scaleObjects=[
+  {name:"کتاب",color:"#e4572e"},{name:"جعبه مداد",color:"#2a6f97"},
+  {name:"بطری آب",color:"#0e9594"},{name:"سیب‌ها",color:"#d6336c"},
+  {name:"کیف کوچک",color:"#7b5ea7"},{name:"توپ",color:"#f2991f"}
+];
+var scaleMass=0,weights=[],scaleSolved=false;
+function newScaleObject(){
+  var o=scaleObjects[Math.floor(Math.random()*scaleObjects.length)];
+  scaleMass=3+Math.floor(Math.random()*12);
+  weights=[];scaleSolved=false;
+  $("objName").textContent=o.name;
+  $("scaleObj").querySelector("rect").setAttribute("fill",o.color);
+  $("objMassVal").textContent="؟";
+  var fb=$("scaleFeedback");
+  fb.className="feedback";
+  fb.textContent="جرم «"+o.name+"» چقدر است؟ وزنه اضافه کن تا دو کفه هم‌سطح شوند.";
+  scaleRender();
+}
+function scaleRender(){
+  var sum=weights.reduce(function(a,b){return a+b},0);
+  $("weightsSum").textContent=fa(sum);
+  var diff=sum-scaleMass;
+  var angle=Math.max(-12,Math.min(12,diff*2.4));
+  $("scaleBeam").style.transform="rotate("+angle.toFixed(2)+"deg)";
+  var g=$("scaleWeights"),html="";
+  var x=522;
+  weights.forEach(function(w,i){
+    var h=w===5?44:(w===2?32:22),wd=w===5?34:(w===2?28:22);
+    var col=w===5?"#d6336c":(w===2?"#2a6f97":"#0e9594");
+    html+='<g><rect x="'+x+'" y="'+(176-h)+'" width="'+wd+'" height="'+h+'" rx="6" fill="'+col+'"/>'
+      +'<text x="'+(x+wd/2)+'" y="'+(176-h/2+6)+'" text-anchor="middle" fill="#fff" font-size="16" class="lbl">'+fa(w)+'</text></g>';
+    x+=wd+3;
+    if(x>600)x=522;
+  });
+  g.innerHTML=html;
+  var st=$("scaleState");
+  if(sum===0)st.textContent="وزنه اضافه کن";
+  else if(diff<0)st.textContent="کفه‌ی جسم سنگین‌تر است ⬇";
+  else if(diff>0)st.textContent="وزنه‌ها سنگین‌ترند ⬇";
+  else st.textContent="تعادل! ⚖️";
+  return sum;
+}
+document.querySelectorAll(".wbtn[data-w]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    if(scaleSolved)return;
+    sndClick();
+    weights.push(+btn.getAttribute("data-w"));
+    var sum=scaleRender(),fb=$("scaleFeedback");
+    if(sum===scaleMass){
+      scaleSolved=true;
+      $("objMassVal").textContent=fa(scaleMass)+" واحد";
+      fb.className="feedback good";
+      fb.textContent="آفرین کاوشگر! دو کفه هم‌سطح شدند؛ پس جرم جسم دقیقاً "+fa(scaleMass)+" واحد است. 🎉";
+      sndGood();addStar("scale");confetti();
+    }else if(sum<scaleMass){
+      fb.className="feedback";
+      fb.textContent="هنوز کفه‌ی جسم پایین‌تر است؛ وزنه‌ی بیشتری لازم است. ادامه بده! 🌱";
+    }else{
+      fb.className="feedback try";
+      fb.textContent="اوخ! وزنه‌ها سنگین‌تر شدند. آخرین وزنه را بردار و یک وزنه‌ی کوچک‌تر امتحان کن. 🌱";
+      sndTry();
+    }
+  });
+});
+$("wUndo").addEventListener("click",function(){
+  if(scaleSolved||!weights.length)return;
+  sndClick();weights.pop();scaleRender();
+  $("scaleFeedback").className="feedback";
+  $("scaleFeedback").textContent="یک وزنه برداشته شد؛ دوباره تلاش کن.";
+});
+$("wNew").addEventListener("click",function(){sndClick();newScaleObject()});
+newScaleObject();
+
+/* ---------- tool explorer ---------- */
+var exData={
+  seesaw:"🎠 <b>الاکلنگ ـ نوع اول:</b> تکیه‌گاه وسط است؛ یک دوست جسم است و دوست دیگر با وزنش نیرو وارد می‌کند.",
+  scissors:"✂️ <b>قیچی ـ نوع اول:</b> پیچِ وسط تکیه‌گاه است؛ دست‌ها روی دسته‌ها نیرو می‌دهند و تیغه‌ها جسم (کاغذ) را می‌بُرند.",
+  pliers:"🔧 <b>انبر ـ نوع اول:</b> محورِ وسط تکیه‌گاه است؛ دسته‌ها جای نیرو و فک‌های انبر جای جسم‌اند.",
+  wheelbarrow:"🛒 <b>فرغون ـ نوع دوم:</b> چرخ تکیه‌گاه است؛ بار وسط قرار می‌گیرد و دست‌های تو در سرِ دسته‌ها نیرو وارد می‌کنند؛ برای همین بار سنگین آسان بلند می‌شود.",
+  nutcracker:"🌰 <b>فندق‌شکن ـ نوع دوم:</b> لولای یک سر تکیه‌گاه است؛ فندق وسط است و دست‌ها سرِ دیگر نیرو می‌دهند تا پوستش بشکند.",
+  opener:"🍾 <b>درِ بطری‌بازکن ـ نوع دوم:</b> لبه‌ای که روی درِ بطری می‌نشیند تکیه‌گاه است؛ خودِ در وسط و دست تو سرِ دسته نیرو وارد می‌کند.",
+  tweezers:"🤏 <b>موچین ـ نوع سوم:</b> سرِ به‌هم‌چسبیده تکیه‌گاه است؛ انگشت‌ها وسط نیرو می‌دهند و نوک‌ها جسم ریز را می‌گیرند؛ دقیق ولی پرزور!",
+  broom:"🧹 <b>جارو ـ نوع سوم:</b> دست بالایی تقریباً ثابت و تکیه‌گاه است؛ دست پایینی وسط نیرو می‌دهد و سرِ جارو جسم را جابه‌جا می‌کند.",
+  icetongs:"🧊 <b>انبرک یخ ـ نوع سوم:</b> لولای سرِ انبرک تکیه‌گاه است؛ انگشت‌ها وسط فشار می‌دهند و نوک‌ها یخ را نگه می‌دارند."
+};
+document.querySelectorAll(".ex-chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    sndClick();
+    document.querySelectorAll(".ex-chip").forEach(function(c){c.classList.remove("on")});
+    chip.classList.add("on");
+    $("exInfo").innerHTML=exData[chip.getAttribute("data-ex")];
+  });
+});
+
+/* ---------- game ---------- */
+function svgWrap(inner){return '<svg viewBox="0 0 220 140" width="230" role="img" aria-hidden="true">'+inner+'</svg>'}
+var tools=[
+ {name:"قیچی",type:1,hint:"پیچِ وسط ثابت است؛ دسته‌ها یک طرف و تیغه‌ها طرف دیگرند.",
+  svg:svgWrap('<circle cx="52" cy="42" r="24" fill="none" stroke="#2a6f97" stroke-width="9"/><circle cx="52" cy="100" r="24" fill="none" stroke="#2a6f97" stroke-width="9"/><path d="M68 56 L176 104 M68 86 L176 38" stroke="#f2991f" stroke-width="10" stroke-linecap="round"/><circle cx="108" cy="71" r="8" fill="#263238"/>')},
+ {name:"الاکلنگ",type:1,hint:"پایه وسط است و دو دوست در دو سر نشسته‌اند.",
+  svg:svgWrap('<rect x="14" y="62" width="192" height="14" rx="7" fill="#2a6f97"/><path d="M110 76 L86 126 L134 126 Z" fill="#0e9594"/><circle cx="40" cy="40" r="18" fill="#ffd9b3" stroke="#e0a05a" stroke-width="3"/><circle cx="180" cy="40" r="18" fill="#ffe3c2" stroke="#e0a05a" stroke-width="3"/><path d="M40 58 L40 64 M180 58 L180 64" stroke="#e0a05a" stroke-width="9" stroke-linecap="round"/>')},
+ {name:"انبر",type:1,hint:"محور وسط است؛ دسته‌ها یک طرف و فک‌ها طرف دیگرند.",
+  svg:svgWrap('<path d="M30 34 L120 62 L196 30" fill="none" stroke="#5d6d66" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 108 L120 80 L196 112" fill="none" stroke="#8a9a92" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="71" r="10" fill="#263238"/>')},
+ {name:"فرغون",type:2,hint:"چرخ یک سر است، بار وسط و دست‌ها سر دیگر نیرو می‌دهند.",
+  svg:svgWrap('<path d="M26 36 L132 36 L114 84 L54 84 Z" fill="#0e9594"/><path d="M132 44 L188 24 M114 78 L188 64" stroke="#0a7372" stroke-width="10" stroke-linecap="round"/><circle cx="62" cy="110" r="21" fill="#263238"/><circle cx="62" cy="110" r="8" fill="#fff"/><path d="M100 84 L108 118" stroke="#0a7372" stroke-width="9" stroke-linecap="round"/>')},
+ {name:"فندق‌شکن",type:2,hint:"لولا یک سر است، فندق وسط و دست‌ها سر دیگر فشار می‌دهند.",
+  svg:svgWrap('<path d="M34 44 L196 26" stroke="#7b5ea7" stroke-width="15" stroke-linecap="round"/><path d="M34 98 L196 116" stroke="#9a7fc4" stroke-width="15" stroke-linecap="round"/><circle cx="36" cy="71" r="12" fill="#263238"/><ellipse cx="104" cy="71" rx="24" ry="19" fill="#b97e46"/><path d="M88 58 q16 12 32 0 M88 84 q16 -12 32 0" fill="none" stroke="#8a5a2b" stroke-width="4"/>')},
+ {name:"درِ بطری‌بازکن",type:2,hint:"لبه روی درِ بطری می‌نشیند، در وسط است و دست سرِ دسته نیرو می‌دهد.",
+  svg:svgWrap('<path d="M196 30 L76 66 a26 26 0 1 0 20 44 L206 62 Z" fill="#2a6f97"/><circle cx="88" cy="88" r="15" fill="#faf5ea"/><rect x="52" y="104" width="52" height="16" rx="6" fill="#f2991f"/>')},
+ {name:"موچین",type:3,hint:"سرِ به‌هم‌چسبیده ثابت است؛ انگشت‌ها وسط فشار می‌دهند و نوک‌ها جسم را می‌گیرند.",
+  svg:svgWrap('<path d="M36 34 L188 62 L196 71 L188 80 L36 108 a10 10 0 0 1 0 -74 Z" fill="#d6336c"/><path d="M52 52 L168 71 M52 90 L168 71" stroke="#a61e54" stroke-width="6" stroke-linecap="round"/><circle cx="186" cy="71" r="7" fill="#263238"/>')},
+ {name:"جارو",type:3,hint:"دست بالایی تقریباً ثابت است؛ دست پایینی وسط نیرو می‌دهد و سرِ جارو حرکت می‌کند.",
+  svg:svgWrap('<path d="M70 8 L128 92" stroke="#b97e46" stroke-width="11" stroke-linecap="round"/><path d="M128 92 L104 132 M128 92 L128 134 M128 92 L152 132 M128 92 L172 126" stroke="#f2c94c" stroke-width="10" stroke-linecap="round"/><rect x="112" y="82" width="34" height="18" rx="6" transform="rotate(38 129 91)" fill="#0e9594"/>')},
+ {name:"انبرک یخ",type:3,hint:"لولا سرِ انبرک است؛ انگشت‌ها وسط فشار می‌دهند و نوک‌ها یخ را نگه می‌دارند.",
+  svg:svgWrap('<path d="M36 40 L176 62 a14 14 0 0 1 0 18 L36 102" fill="none" stroke="#2a6f97" stroke-width="12" stroke-linecap="round"/><rect x="168" y="52" width="36" height="36" rx="9" fill="#bfe8f5" stroke="#7fc4dd" stroke-width="4"/><circle cx="36" cy="71" r="10" fill="#263238"/>')},
+ {name:"چوب ماهیگیری",type:3,hint:"یک دست ثابت نگه می‌دارد؛ دست دیگر وسط نیرو می‌دهد و ماهی سرِ نخ است.",
+  svg:svgWrap('<path d="M24 118 L196 24" stroke="#43aa5b" stroke-width="9" stroke-linecap="round"/><path d="M196 24 L196 84" stroke="#9a8a6a" stroke-width="4"/><path d="M196 84 q-26 4 -30 20 q14 14 34 6 q6 -14 -4 -26 Z" fill="#f2991f"/><circle cx="206" cy="100" r="3.4" fill="#263238"/><path d="M166 104 l-14 -8 M166 104 l-16 8" stroke="#c97a0e" stroke-width="5" stroke-linecap="round"/>')}
+];
+var gameList=[],gameIdx=0,gameScore=0,gameTried=false;
+function gameStart(){
+  gameList=shuffle(tools).slice(0,8);
+  gameIdx=0;gameScore=0;
+  $("gameRestart").classList.add("hidden");
+  gameShow();
+}
+function gameShow(){
+  gameTried=false;
+  var t=gameList[gameIdx];
+  $("gameSvg").innerHTML=t.svg;
+  $("gameName").textContent=t.name;
+  $("gameHint").textContent="راهنمایی: "+t.hint;
+  $("gameFeedback").textContent="";
+  $("gameFeedback").className="feedback";
+  $("gameNext").classList.add("hidden");
+  $("gameScore").textContent="وسیله‌ی "+fa(gameIdx+1)+" از ۸ • امتیاز: "+fa(gameScore);
+  $("gameProgress").style.width=(gameIdx/8*100)+"%";
+  document.querySelectorAll(".choice").forEach(function(c){
+    c.disabled=false;c.classList.remove("right","wrong");
+  });
+}
+document.querySelectorAll(".choice").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var t=gameList[gameIdx];
+    var pick=+btn.getAttribute("data-type");
+    if(pick===t.type){
+      btn.classList.add("right");
+      document.querySelectorAll(".choice").forEach(function(c){c.disabled=true});
+      if(!gameTried)gameScore++;
+      var fb=$("gameFeedback");
+      fb.className="feedback good";
+      var mid=t.type===1?"تکیه‌گاه":(t.type===2?"جسم":"نیروی محرک");
+      fb.textContent="آفرین! «"+t.name+"» اهرم نوع "+fa(t.type)+" است، چون "+mid+" وسط قرار گرفته. 🎉";
+      sndGood();
+      $("gameScore").textContent="وسیله‌ی "+fa(gameIdx+1)+" از ۸ • امتیاز: "+fa(gameScore);
+      $("gameProgress").style.width=((gameIdx+1)/8*100)+"%";
+      if(gameIdx<7){
+        $("gameNext").classList.remove("hidden");
+      }else{
+        $("gameRestart").classList.remove("hidden");
+        if(gameScore>=6){addStar("game");confetti()}
+        fb.textContent+=" بازی تمام شد؛ امتیازت "+fa(gameScore)+" از ۸ شد"+(gameScore>=6?" و یک ستاره گرفتی ⭐":"! دوباره بازی کن تا ستاره بگیری 🌱");
+      }
+    }else{
+      gameTried=true;
+      btn.classList.add("wrong");btn.disabled=true;
+      var fb2=$("gameFeedback");
+      fb2.className="feedback try";
+      fb2.textContent="اشکالی ندارد کاوشگر! راهنمایی را دوباره بخوان: چه چیزی وسط است؟ دوباره تلاش کن. 🌱";
+      sndTry();
+    }
+  });
+});
+$("gameNext").addEventListener("click",function(){sndClick();gameIdx++;gameShow()});
+$("gameRestart").addEventListener("click",function(){sndClick();gameStart()});
+gameStart();
+
+/* ---------- quiz ---------- */
+var quiz=[
+ {q:"ماشین ساده چه کاری می‌کند؟",
+  opts:["انجام دادن کار را آسان‌تر می‌کند","همیشه برق مصرف می‌کند","نیرو را از هیچ به وجود می‌آورد","فقط در کارخانه‌ها پیدا می‌شود"],
+  a:0,hint:"قیچی و فرغون را یادت هست؟ آن‌ها کار را برای ما آسان‌تر می‌کنند."},
+ {q:"تکیه‌گاه در اهرم چیست؟",
+  opts:["همان بار سنگین","نقطه‌ی ثابتی که میله دور آن می‌چرخد","نیروی دست ما","سرِ میله"],
+  a:1,hint:"پایه‌ی الاکلنگ را تصور کن؛ میله دور آن می‌چرخد."},
+ {q:"در الاکلنگ، تکیه‌گاه کجا قرار دارد؟",
+  opts:["در یک سر میله","زیر یکی از بچه‌ها","وسط میله","الاکلنگ تکیه‌گاه ندارد"],
+  a:2,hint:"پایه‌ی الاکلنگ را در پارک دیده‌ای؛ کجای میله است؟"},
+ {q:"برای بلند کردن بار سنگین با نیروی کمتر، تکیه‌گاه را باید چه کار کنیم؟",
+  opts:["به بار نزدیک‌تر کنیم","از بار دورتر کنیم","حذف کنیم","روی بار بگذاریم"],
+  a:0,hint:"در شبیه‌ساز و چالش ۸۰ کیلویی چه کار کردی؟"},
+ {q:"فرغون اهرم نوع چندم است؟",
+  opts:["نوع اول","نوع دوم","نوع سوم","اصلاً اهرم نیست"],
+  a:1,hint:"در فرغون بار وسط است؛ چرخ تکیه‌گاه و دست‌ها نیرو هستند."},
+ {q:"در اهرم نوع سوم، چه چیزی وسط قرار می‌گیرد؟",
+  opts:["تکیه‌گاه","جسم","نیروی محرک","هیچ‌کدام"],
+  a:2,hint:"موچین را یادت هست؟ انگشت‌ها وسط فشار می‌دهند."},
+ {q:"موچین و جارو از کدام نوع اهرم‌اند؟",
+  opts:["نوع اول","نوع دوم","نوع سوم","هر دو نوع اول‌اند"],
+  a:2,hint:"در هر دو، نیروی دست وسط قرار می‌گیرد."},
+ {q:"وقتی دو کفه‌ی ترازو هم‌سطح می‌شوند، یعنی چه؟",
+  opts:["جرم دو طرف برابر است","ترازو خراب شده است","وزنه‌ها سنگین‌ترند","جسم ناپدید شده است"],
+  a:0,hint:"در آزمایش ترازو، وقتی هم‌سطح شد جرم جسم را پیدا کردیم."},
+ {q:"اگر نیروی محرک از تکیه‌گاه دورتر شود، نیروی لازم چه می‌شود؟",
+  opts:["بیشتر می‌شود","کمتر می‌شود","هیچ تغییری نمی‌کند","صفر می‌شود"],
+  a:1,hint:"سرِ بلندتر میله را فشار بدهی، کار آسان‌تر است یا سخت‌تر؟"},
+ {q:"قیچی اهرم نوع اول است، چون…",
+  opts:["جسم وسط است","نیرو وسط است","تکیه‌گاه (پیچ وسط) وسط است","تیغه دارد"],
+  a:2,hint:"پیچ وسط قیچی همان تکیه‌گاه است و وسط قرار گرفته."}
+];
+var qIdx=0,qScore=0,qTried=false;
+function quizShow(){
+  qTried=false;
+  var item=quiz[qIdx];
+  $("qText").textContent=fa(qIdx+1)+". "+item.q;
+  $("quizScore").textContent="سؤال "+fa(qIdx+1)+" از ۱۰ • امتیاز: "+fa(qScore);
+  $("quizProgress").style.width=(qIdx/10*100)+"%";
+  $("qFeedback").textContent="";$("qFeedback").className="feedback";
+  $("qNext").classList.add("hidden");
+  var box=$("qOpts");box.innerHTML="";
+  shuffle(item.opts.map(function(o,i){return {o:o,i:i}})).forEach(function(entry){
+    var b=document.createElement("button");
+    b.className="q-opt";b.textContent=entry.o;
+    b.addEventListener("click",function(){
+      if(entry.i===item.a){
+        b.classList.add("right");
+        box.querySelectorAll(".q-opt").forEach(function(x){x.disabled=true});
+        if(!qTried)qScore++;
+        var fb=$("qFeedback");
+        fb.className="feedback good";
+        fb.textContent="آفرین کاوشگر، درست گفتی! 🎉";
+        sndGood();
+        $("quizScore").textContent="سؤال "+fa(qIdx+1)+" از ۱۰ • امتیاز: "+fa(qScore);
+        $("quizProgress").style.width=((qIdx+1)/10*100)+"%";
+        $("qNext").textContent=qIdx<9?"سؤال بعدی ⬅":"دیدن نتیجه 🏅";
+        $("qNext").classList.remove("hidden");
+      }else{
+        qTried=true;
+        b.classList.add("wrong");b.disabled=true;
+        var fb2=$("qFeedback");
+        fb2.className="feedback try";
+        fb2.textContent="اشکالی ندارد! راهنمایی: "+item.hint+" دوباره تلاش کن. 🌱";
+        sndTry();
+      }
+    });
+    box.appendChild(b);
+  });
+}
+$("qNext").addEventListener("click",function(){
+  sndClick();
+  if(qIdx<9){qIdx++;quizShow()}
+  else quizFinish();
+});
+function quizFinish(){
+  $("quizCard").classList.add("hidden");
+  var fin=$("quizFinal");
+  fin.classList.remove("hidden");
+  var starStr=qScore>=9?"⭐⭐⭐":(qScore>=7?"⭐⭐":(qScore>=5?"⭐":"🌱"));
+  var msg=qScore>=9?"فوق‌العاده‌ای کاوشگر! راز اهرم‌ها را کامل کشف کردی. 🏆":
+    qScore>=7?"آفرین! اهرم‌ها را خیلی خوب شناختی. 🎉":
+    qScore>=5?"خوب پیش رفتی کاوشگر! یک بار دیگر شبیه‌ساز را امتحان کن و بعد آزمون را تکرار کن. 🌱":
+    "اشکالی ندارد کاوشگر! برگرد بالا، شبیه‌ساز و بازی را دوباره انجام بده و بعد آزمون را تکرار کن. 💪";
+  fin.innerHTML='<div class="final-box"><div class="big-stars">'+starStr+'</div>'
+    +'<h3 style="font-size:26px">امتیاز تو: '+fa(qScore)+' از ۱۰</h3>'
+    +'<p style="font-weight:700;font-size:18px">'+msg+'</p>'
+    +(qScore>=7?'<div class="secret">🔑 رمز کاوشگران: «تکیه‌گاه نزدیک بار، کار آسان‌تر!»</div>':'')
+    +'<div class="sim-actions"><button class="btn btn-teal" id="qRestart">🔁 آزمون دوباره</button></div></div>';
+  if(qScore>=7){addStar("quiz");confetti();sndGood()}
+  $("qRestart").addEventListener("click",function(){
+    sndClick();qIdx=0;qScore=0;
+    fin.classList.add("hidden");
+    $("quizCard").classList.remove("hidden");
+    quizShow();
+  });
+}
+quizShow();
+})();
+</script>
+</body>
+</html>

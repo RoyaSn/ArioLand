@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>طراحی کنیم و بسازیم ـ علوم ششم</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#fff8ec;--ink:#263238;--muted:#5b6b73;--card:#fff;--line:#f0e2c8;
+ --blue:#2476a8;--pink:#d6336c;--orange:#e8590c;--teal:#0ca678;--amber:#f08c00;--purple:#7048e8;--red:#e03131;
+ --shadow:0 10px 28px rgba(120,72,20,.12);--radius:26px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.25;margin:6px 0 4px;font-weight:900;text-align:center}
+h2{font-size:clamp(1.45rem,4vw,2.1rem);margin:0 0 6px;font-weight:900}
+h3{margin:0 0 4px;font-size:1.15rem}
+p{margin:6px 0}
+.sub{text-align:center;color:var(--muted);font-size:1.08rem;margin:0 auto;max-width:760px}
+.credit{text-align:center;background:#f3e5c3;border-radius:14px;padding:8px 18px;width:fit-content;margin:22px auto 0;font-weight:800}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);
+ display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:2px dashed var(--line)}
+.topbar .stars{font-weight:900;font-size:1.05rem;white-space:nowrap}
+.topbar{flex-wrap:wrap}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.topbar nav a{white-space:nowrap;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);
+ padding:6px 14px;border-radius:999px;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;min-height:40px}
+#muteBtn{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.hero{padding:26px 0 8px}
+.mission{background:#fff;border:3px solid #ffd8a8;border-radius:var(--radius);box-shadow:var(--shadow);
+ padding:20px 22px;margin:26px auto 0;max-width:860px;display:flex;gap:18px;align-items:center}
+.mission .big{font-size:1.15rem}
+.mission svg{flex:0 0 150px}
+section{margin-top:54px;scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.num{flex:0 0 52px;height:52px;border-radius:16px;color:#fff;font-size:1.5rem;font-weight:900;
+ display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.lead{color:var(--muted);max-width:820px;margin-bottom:18px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow);border:3px solid transparent;text-align:right;padding:0;width:100%}
+.card .art{background:#fff;padding:14px 14px 4px}
+.card .art svg{width:100%;height:auto;display:block}
+.card .band{color:#fff;font-weight:900;font-size:1.12rem;padding:10px 16px;line-height:1.6}
+.card .body{padding:12px 16px 16px;color:var(--ink)}
+.card .body b{color:inherit}
+button.card{transition:transform .15s,border-color .15s}
+button.card:hover{transform:translateY(-3px)}
+button.card.sel{border-color:var(--ink)}
+.c-blue .band{background:var(--blue)} .c-pink .band{background:var(--pink)} .c-orange .band{background:var(--orange)}
+.c-teal .band{background:var(--teal)} .c-amber .band{background:var(--amber)} .c-purple .band{background:var(--purple)}
+.detail{background:#fff;border:3px dashed #ffc078;border-radius:var(--radius);padding:18px 22px;margin-top:18px;box-shadow:var(--shadow)}
+.detail h3{font-size:1.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#fff4e0;border:2px solid #ffd8a8;border-radius:999px;padding:4px 14px;font-weight:700;font-size:.95rem}
+.compare{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.compare .item{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px;text-align:center}
+.compare .item .ic{font-size:2rem;line-height:1.2}
+.compare .item b{display:block;margin:4px 0}
+.compare .item span{color:var(--muted);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px;position:relative}
+.step .n{width:40px;height:40px;border-radius:12px;color:#fff;font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.97rem}
+.note{background:#e7f5ff;border:3px solid #a5d8ff;border-radius:var(--radius);padding:16px 22px;margin-top:18px}
+.warn{background:#fff5f5;border-color:#ffc9c9}
+.diagram{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.diagram svg{width:100%;height:auto;display:block}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.legend div{background:var(--bg);border-radius:16px;padding:12px 16px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:8px;vertical-align:-2px}
+.flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.flow .box{flex:1 1 180px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px;text-align:center}
+.flow .arrow{align-self:center;font-size:1.8rem;font-weight:900;color:var(--orange)}
+.flow .box .ic{font-size:2.4rem;line-height:1.3}
+.flow .box p{color:var(--muted);font-size:.96rem}
+/* simulator */
+.sim{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.sim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.choice-group h3{margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:10px 14px;text-align:right;font-weight:700;line-height:1.6}
+.opt small{display:block;color:var(--muted);font-weight:400}
+.opt.sel{border-color:var(--teal);background:#e6fcf5}
+.scene{background:linear-gradient(#e7f5ff 0 62%,#ffe8cc 62% 100%);border-radius:20px;overflow:hidden;border:3px solid #d0ebff}
+.scene svg{width:100%;height:auto;display:block}
+.sim-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.primary{background:var(--teal);color:#fff;border:none;border-radius:999px;padding:12px 34px;font-size:1.15rem;font-weight:900;box-shadow:var(--shadow)}
+.primary:disabled{opacity:.55;cursor:wait}
+.ghost{background:#fff;border:3px solid var(--line);border-radius:999px;padding:10px 24px;font-weight:800}
+.result{margin-top:16px;border-radius:20px;padding:16px 20px;display:none}
+.result.show{display:block}
+.result.good{background:#ebfbee;border:3px solid #8ce99a}
+.result.mid{background:#fff9db;border:3px solid #ffe066}
+.result.bad{background:#fff5f5;border:3px solid #ffa8a8}
+.result .dist{font-size:1.5rem;font-weight:900}
+.meter{height:16px;background:#f1f3f5;border-radius:999px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--teal));border-radius:999px;transition:width .8s}
+/* quiz / fix game */
+.q{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+.q .opts{flex-direction:row;flex-wrap:wrap}
+.q .opt{flex:1 1 220px}
+.q .opt.right{border-color:var(--teal);background:#e6fcf5}
+.q .opt.wrong{border-color:var(--red);background:#fff5f5}
+.feedback{margin-top:12px;font-weight:700;display:none;border-radius:14px;padding:10px 16px}
+.feedback.show{display:block}
+.feedback.ok{background:#ebfbee}.feedback.no{background:#fff9db}
+.scorebar{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;text-align:center}
+.scorebar .big-stars{font-size:2.2rem;letter-spacing:6px}
+.secret{background:var(--purple);color:#fff;border-radius:18px;padding:14px 20px;font-weight:900;font-size:1.15rem;display:none;margin-top:14px}
+.secret.show{display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:10px 12px;border-bottom:2px solid var(--line);text-align:right}
+th{background:#fff4e0}
+input[type=number],input[type=text]{font-family:inherit;font-size:1rem;padding:10px 12px;border:3px solid var(--line);border-radius:14px;min-height:48px;width:100%}
+.rec-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin:16px 0}
+.rec-form label{font-weight:800;display:block;margin-bottom:4px}
+ul.tight{margin:6px 0;padding-right:22px}
+footer{margin-top:60px;text-align:center}
+@media(max-width:900px){.g3,.g4,.steps,.sim-grid{grid-template-columns:repeat(2,1fr)}.compare{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.topbar nav{display:none}.topbar{justify-content:space-between}}
+@media(max-width:560px){
+ .g3,.g2,.g4,.steps,.sim-grid,.legend{grid-template-columns:1fr}
+ .compare{grid-template-columns:1fr 1fr}
+ .mission{flex-direction:column;text-align:center}
+ .rec-form{grid-template-columns:1fr}
+ .flow .arrow{transform:rotate(-90deg);margin:0 auto}
+ .flow{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <span class="stars" id="starCount">⭐ ۰</span>
+  <nav>
+    <a href="#need">نیاز</a><a href="#process">فرایند طراحی</a><a href="#parts">بخش‌های خودرو</a>
+    <a href="#energy">انرژی</a><a href="#lab">آزمایشگاه طراحی</a><a href="#fix">عیب‌یابی</a>
+    <a href="#build">ساخت واقعی</a><a href="#quiz">آزمون</a>
+  </nav>
+  <button id="muteBtn" type="button">🔊 صدا روشن</button>
+</div>
+
+<header class="hero">
+  <h1>طراحی کنیم و بسازیم 🛠️</h1>
+  <p class="sub">علوم ششم، درس ۸ ـ کارگاه مهندسان کوچک: از یک <b>نیاز</b> شروع می‌کنیم، وسیله‌ای طراحی می‌کنیم، می‌سازیم، آزمایش می‌کنیم و بهترش می‌کنیم.</p>
+  <div class="mission">
+    <svg viewBox="0 0 160 110" role="img" aria-label="ماشین کشی حامل بسته">
+      <rect x="45" y="18" width="52" height="40" rx="6" fill="#f08c00"/>
+      <path d="M71 18v40M45 38h52" stroke="#fff" stroke-width="5"/>
+      <rect x="25" y="58" width="110" height="14" rx="7" fill="#2476a8"/>
+      <circle cx="48" cy="84" r="16" fill="#263238"/><circle cx="48" cy="84" r="7" fill="#ced4da"/>
+      <circle cx="112" cy="84" r="16" fill="#263238"/><circle cx="112" cy="84" r="7" fill="#ced4da"/>
+      <path d="M135 65q18-14 10-30" stroke="#d6336c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <p class="big"><b>مأموریت تو:</b> یک بسته باید به مقصد برسد؛ بدون سوخت و با کمترین تلاش! در پایان درس، خودروی خودت را در آزمایشگاه طراحی می‌سازی و آزمایش می‌کنی. هر موفقیت یعنی یک ⭐.</p>
+  </div>
+</header>
+
+<!-- 1 NEED -->
+<section id="need">
+  <div class="sec-head"><div class="num" style="background:var(--blue)">۱</div><h2>هر وسیله برای یک نیاز ساخته می‌شود</h2></div>
+  <p class="lead">مهندس‌ها اول می‌پرسند: «چه مشکلی داریم؟» بعد وسیله را برای همان نیاز طراحی می‌کنند. روی هر خودرو بزن تا ببینی چرا شکل و چرخ‌هایش این‌طوری است.</p>
+  <div class="grid g3" id="vehicleGrid"></div>
+  <div class="detail" id="vehicleDetail" aria-live="polite"></div>
+
+  <h3 style="margin:28px 0 12px">خودروها را با پنج ویژگی مقایسه می‌کنیم:</h3>
+  <div class="compare">
+    <div class="item"><div class="ic">🔢</div><b>تعداد چرخ‌ها</b><span>بار سنگین‌تر، چرخ‌های بیشتر برای پخش وزن</span></div>
+    <div class="item"><div class="ic">🛞</div><b>نوع و اندازه چرخ</b><span>آج‌دار برای خاک، پهن و صاف برای سرعت</span></div>
+    <div class="item"><div class="ic">📏</div><b>اندازه خودرو</b><span>بزرگ برای مسافر و بار، کوچک برای چابکی</span></div>
+    <div class="item"><div class="ic">🎯</div><b>کارکرد</b><span>مسابقه، کشاورزی، راه‌سازی یا حمل بار</span></div>
+    <div class="item"><div class="ic">🚗</div><b>شکل خودرو</b><span>کشیده و نوک‌تیز، مقاومت هوا را کم می‌کند</span></div>
+  </div>
+  <div class="note"><b>نکته مهم:</b> خودروی بزرگ‌تر یا تندتر برای هر کاری بهتر نیست! بهترین طرح، طرحی است که نیاز ما را خوب برطرف کند. دانشمندان و مهندسان با دانش علوم، برای نیازهای زندگی راه‌حل پیدا می‌کنند، وسیله می‌سازند یا وسیله‌ای را بهتر می‌کنند؛ مثل زنجیر چرخ که اصطکاک را روی برف بیشتر می‌کند.</div>
+</section>
+
+<!-- 2 PROCESS -->
+<section id="process">
+  <div class="sec-head"><div class="num" style="background:var(--pink)">۲</div><h2>فرایند طراحی: یک مسیر رفت‌وبرگشتی</h2></div>
+  <p class="lead">طراحی خط مستقیم نیست؛ چند بار برمی‌گردیم و بهتر می‌کنیم. همین برگشتن‌ها یعنی مهندسی واقعی!</p>
+  <div class="steps">
+    <div class="step"><div class="n" style="background:var(--blue)">۱</div><h3>مسئله و نیاز</h3><p>دقیق بنویس چه می‌خواهی: «خودرویی بدون باتری که روی خط راست، دور برود و محکم باشد.»</p></div>
+    <div class="step"><div class="n" style="background:var(--pink)">۲</div><h3>ایده‌پردازی</h3><p>هر کس طرح خودش را روی کاغذ می‌کشد؛ از بالا و از کنار، با نام هر بخش. ایده زیاد یعنی انتخاب بهتر.</p></div>
+    <div class="step"><div class="n" style="background:var(--orange)">۳</div><h3>انتخاب طرح</h3><p>طرح‌ها را کنار هم بگذارید و بهترین ایده‌های هر کدام را بردارید؛ با دلیل، نه با سلیقه تنها.</p></div>
+    <div class="step"><div class="n" style="background:var(--amber)">۴</div><h3>نقشه و مواد</h3><p>اندازه‌ها را با خط‌کش مشخص کن و مواد ساده و دورریختنی انتخاب کن: مقوا، درِ بطری، نی، سیخ چوبی.</p></div>
+    <div class="step"><div class="n" style="background:var(--teal)">۵</div><h3>ساخت نمونه</h3><p>نمونه اول، نسخه آزمایشی است؛ قرار نیست کامل باشد، قرار است به ما یاد بدهد.</p></div>
+    <div class="step"><div class="n" style="background:var(--purple)">۶</div><h3>آزمایش و مشاهده</h3><p>منصفانه آزمایش کن: هر بار از همان خط شروع، بدون هل دادن. نتیجه را در جدول بنویس.</p></div>
+    <div class="step"><div class="n" style="background:var(--red)">۷</div><h3>اصلاح و بهبود</h3><p>از مشاهده‌ات دلیل بساز، یک چیز را عوض کن و نمونه دوم را بهتر بساز.</p></div>
+    <div class="step"><div class="n" style="background:var(--ink)">♻️</div><h3>ایمنی و استفاده دوباره</h3><p>بریدن و سوراخ‌کردن با بزرگ‌ترها و قیچی سرگرد. مواد دورریختنی یعنی هزینه کمتر و زباله کمتر.</p></div>
+  </div>
+</section>
+
+<!-- 3 PARTS -->
+<section id="parts">
+  <div class="sec-head"><div class="num" style="background:var(--orange)">۳</div><h2>بخش‌های یک خودروی ساده</h2></div>
+  <p class="lead">خودروی واقعی موتور، فرمان و ترمز هم دارد؛ اما خودروی ساده ما سه بخش اصلی دارد. نام و کار هر بخش کنار خودش نوشته شده است.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 720 330" role="img" aria-label="نمودار برچسب‌دار خودروی ساده: بدنه، چرخ، محور، نی نگهدارنده و کش">
+      <line x1="40" y1="292" x2="680" y2="292" stroke="#ced4da" stroke-width="6" stroke-linecap="round"/>
+      <!-- body -->
+      <rect x="180" y="120" width="330" height="86" rx="18" fill="#ffd8a8" stroke="#e8590c" stroke-width="5"/>
+      <rect x="300" y="66" width="110" height="58" rx="10" fill="#f08c00"/>
+      <path d="M355 66v58M300 95h110" stroke="#fff" stroke-width="6"/>
+      <!-- straws -->
+      <rect x="215" y="216" width="90" height="20" rx="10" fill="#0ca678"/>
+      <rect x="400" y="216" width="90" height="20" rx="10" fill="#0ca678"/>
+      <!-- axles -->
+      <line x1="205" y1="226" x2="320" y2="226" stroke="#7048e8" stroke-width="9" stroke-linecap="round"/>
+      <line x1="385" y1="226" x2="500" y2="226" stroke="#7048e8" stroke-width="9" stroke-linecap="round"/>
+      <!-- wheels -->
+      <circle cx="222" cy="252" r="40" fill="#263238"/><circle cx="222" cy="252" r="16" fill="#e9ecef"/>
+      <circle cx="478" cy="252" r="40" fill="#263238"/><circle cx="478" cy="252" r="16" fill="#e9ecef"/>
+      <!-- rubber band -->
+      <path d="M510 150q70 8 62 66" stroke="#d6336c" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="572" cy="222" r="9" fill="#d6336c"/>
+      <!-- labels -->
+      <g font-family="Vazirmatn,Tahoma" font-size="22" font-weight="800" fill="#263238" text-anchor="middle">
+        <text x="150" y="100">بدنه</text>
+        <text x="355" y="45">بار</text>
+        <text x="610" y="110">کش: منبع حرکت</text>
+        <text x="600" y="262">محور</text>
+        <text x="95" y="262">چرخ</text>
+        <text x="360" y="322">نی نگهدارنده محور</text>
+      </g>
+      <g stroke="#868e96" stroke-width="2.5" stroke-dasharray="5 5">
+        <line x1="175" y1="108" x2="215" y2="135"/><line x1="590" y1="118" x2="555" y2="150"/>
+        <line x1="565" y1="252" x2="505" y2="234"/><line x1="130" y1="252" x2="182" y2="252"/>
+        <line x1="360" y1="306" x2="360" y2="242"/>
+      </g>
+    </svg>
+    <div class="legend">
+      <div><span class="dot" style="background:#e8590c"></span><b>بدنه:</b> همه بخش‌ها روی آن سوار می‌شوند؛ سبک و محکم باشد.</div>
+      <div><span class="dot" style="background:#263238"></span><b>چرخ‌ها:</b> هم‌اندازه و گرد؛ چرخ ناهموار خودرو را کج می‌کند.</div>
+      <div><span class="dot" style="background:#7048e8"></span><b>محور:</b> دو چرخ را به هم وصل می‌کند و با آن‌ها می‌چرخد؛ دو محور باید موازی باشند.</div>
+      <div><span class="dot" style="background:#0ca678"></span><b>نی نگهدارنده:</b> محور داخل نی آزاد می‌چرخد تا اصطکاک کم شود.</div>
+      <div><span class="dot" style="background:#d6336c"></span><b>منبع حرکت:</b> کش، بادکنک، شیب یا موتور؛ نیروی لازم برای راه‌افتادن را می‌دهد.</div>
+      <div><span class="dot" style="background:#f08c00"></span><b>بار:</b> جای بار وسط بدنه باشد تا خودرو کج نشود.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ENERGY -->
+<section id="energy">
+  <div class="sec-head"><div class="num" style="background:var(--teal)">۴</div><h2>انرژی از کجا می‌آید؟ به چه تبدیل می‌شود؟</h2></div>
+  <p class="lead">خودرو بدون انرژی الکتریکی و گرمایی هم می‌تواند حرکت کند! کافی است انرژی ذخیره‌شده‌ای داشته باشیم که به انرژی حرکتی تبدیل شود.</p>
+  <div class="flow">
+    <div class="box"><div class="ic">🌀</div><h3>انرژی ذخیره‌شده</h3><p>کش کشیده‌شده، فنر فشرده، هوای فشرده بادکنک، یا خودرو بالای شیب</p></div>
+    <div class="arrow">⬅</div>
+    <div class="box"><div class="ic">🏎️</div><h3>انرژی حرکتی</h3><p>وقتی کش رها می‌شود یا خودرو از شیب پایین می‌آید، انرژی ذخیره‌شده به حرکت تبدیل می‌شود</p></div>
+    <div class="arrow">⬅</div>
+    <div class="box"><div class="ic">🔥</div><h3>اتلاف با اصطکاک</h3><p>اصطکاک خلاف جهت حرکت است؛ بخشی از انرژی به گرما و صدا تبدیل و خودرو کند می‌شود</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card c-pink"><div class="band">کش و فنر</div><div class="body">هرچه کش بیشتر کشیده شود، انرژی ذخیره‌شده بیشتر و حرکت تندتر است؛ اما کنترل خودرو سخت‌تر می‌شود.</div></div>
+    <div class="card c-blue"><div class="band">بادکنک</div><div class="body">هوا با فشار بیرون می‌زند و خودرو را به جلو هل می‌دهد؛ مثل موشک کوچولو!</div></div>
+    <div class="card c-amber"><div class="band">سطح شیب‌دار</div><div class="body">نیروی گرانش زمین خودرو را به پایین شیب می‌کشد؛ روی سطح صاف هم مدتی به حرکت ادامه می‌دهد.</div></div>
+    <div class="card c-teal"><div class="band">موتور الکتریکی</div><div class="body">باتری انرژی الکتریکی می‌دهد، موتور آن را به چرخش محور و حرکت تبدیل می‌کند.</div></div>
+  </div>
+  <div class="note"><b>چه چیزهایی بر حرکت اثر می‌گذارند؟</b> مقدار نیروی راه‌انداز، جرم خودرو، شکل بدنه و مقاومت هوا، اندازه و یکسان‌بودن چرخ‌ها، موازی‌بودن محورها، اصطکاک محور و سطح، جنس و ناهمواری زمین و شیب سطح. در آزمایشگاه بعدی همه این‌ها را خودت امتحان می‌کنی!</div>
+</section>
+
+<!-- 5 SIM -->
+<section id="lab">
+  <div class="sec-head"><div class="num" style="background:var(--amber)">۵</div><h2>آزمایشگاه طراحی: بسته را به مقصد برسان!</h2></div>
+  <p class="lead">بدنه، چرخ، منبع انرژی و سطح را انتخاب کن و آزمایش کن. مقصد بین <b>۸/۵ تا ۱۰/۵ متر</b> است. هرچه با انرژی کمتر به مقصد برسی، ستاره بیشتری می‌گیری. اگر نرسیدی، فقط <b>یک چیز</b> را عوض کن و دوباره آزمایش کن؛ درست مثل مهندس‌ها.</p>
+  <div class="sim">
+    <div class="sim-grid" id="simChoices"></div>
+    <div class="scene" dir="ltr">
+      <svg viewBox="0 0 720 240" role="img" aria-label="صحنه آزمایش حرکت خودرو تا مقصد">
+        <rect x="0" y="0" width="720" height="150" fill="#e7f5ff"/>
+        <circle cx="660" cy="42" r="24" fill="#ffd43b"/>
+        <rect x="0" y="150" width="720" height="90" fill="#ffe8cc"/>
+        <rect id="targetZone" x="0" y="150" width="0" height="90" fill="#8ce99a" opacity=".65"/>
+        <line x1="60" y1="196" x2="690" y2="196" stroke="#b08968" stroke-width="5" stroke-linecap="round"/>
+        <g id="ticks" font-family="Vazirmatn,Tahoma" font-size="15" fill="#868e96" text-anchor="middle"></g>
+        <g id="flag">
+          <line x1="0" y1="196" x2="0" y2="104" stroke="#263238" stroke-width="5"/>
+          <path d="M0 104 L44 118 L0 134 Z" fill="#e03131"/>
+        </g>
+        <g id="simCar">
+          <rect x="-46" y="-58" width="34" height="28" rx="5" fill="#f08c00"/>
+          <path d="M-29 -58v28M-46 -44h34" stroke="#fff" stroke-width="4"/>
+          <rect x="-58" y="-32" width="116" height="16" rx="8" fill="#2476a8"/>
+          <g class="wheel"><circle cx="-34" cy="0" r="17" fill="#263238"/><circle cx="-34" cy="0" r="7" fill="#ced4da"/><line x1="-34" y1="-17" x2="-34" y2="17" stroke="#868e96" stroke-width="4"/></g>
+          <g class="wheel"><circle cx="36" cy="0" r="17" fill="#263238"/><circle cx="36" cy="0" r="7" fill="#ced4da"/><line x1="36" y1="-17" x2="36" y2="17" stroke="#868e96" stroke-width="4"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="sim-actions">
+      <button class="primary" id="runBtn" type="button">▶ آزمایش کن!</button>
+      <button class="ghost" id="resetSim" type="button">از اول</button>
+      <span id="attemptInfo" style="font-weight:800">تلاش: ۰</span>
+    </div>
+    <div class="result" id="simResult" aria-live="polite"></div>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:12px">این یک مدل ساده آموزشی است: مسافت از روی انرژی، جرم بدنه، چرخ و اصطکاک سطح حساب می‌شود تا اثر هر انتخاب را ببینی.</p>
+  </div>
+</section>
+
+<!-- 6 FIX -->
+<section id="fix">
+  <div class="sec-head"><div class="num" style="background:var(--purple)">۶</div><h2>بازی عیب‌یابی مهندس</h2></div>
+  <p class="lead">نمونه اول همیشه یک ایرادی دارد؛ مهندس خوب از روی نشانه، دلیل را پیدا می‌کند. برای هر ایراد، بهترین اصلاح را انتخاب کن.</p>
+  <div id="fixGame"></div>
+</section>
+
+<!-- 7 BUILD -->
+<section id="build">
+  <div class="sec-head"><div class="num" style="background:var(--red)">۷</div><h2>حالا نوبت ساخت واقعی است</h2></div>
+  <div class="grid g2">
+    <div class="card c-teal"><div class="band">وسایل ساده و دورریختنی</div><div class="body">
+      <ul class="tight">
+        <li>بطری پلاستیکی کوچک یا مقوای محکم برای بدنه</li>
+        <li>چهار درِ بطری هم‌اندازه برای چرخ</li>
+        <li>دو سیخ چوبی برای محور و دو تکه نی</li>
+        <li>کش یا بادکنک برای حرکت، چسب نواری، خط‌کش</li>
+        <li>قیچی سرگرد؛ بریدن و سوراخ‌کردن با کمک بزرگ‌ترها ⚠️</li>
+      </ul></div></div>
+    <div class="card c-blue"><div class="band">آزمایش منصفانه یعنی...</div><div class="body">
+      <ul class="tight">
+        <li>هر بار از <b>همان خط شروع</b> و بدون هل‌دادن رها کن.</li>
+        <li>همان سطح شیب‌دار و همان شیب را نگه دار.</li>
+        <li>هر بار فقط <b>یک چیز</b> را عوض کن تا بفهمی نتیجه از چه بود.</li>
+        <li>خودرو را با سه ویژگی بسنج: حرکت روی خط راست، مسافت و استحکام.</li>
+      </ul></div></div>
+  </div>
+  <div class="note" style="margin-top:18px">
+    <h3>دفتر ثبت آزمایش تو</h3>
+    <p>بعد از هر آزمایش واقعی، نتیجه را اینجا بنویس و نمونه دوم را با نمونه اول مقایسه کن. (فقط در همین صفحه می‌ماند.)</p>
+    <form class="rec-form" id="recForm">
+      <div><label for="recName">چه چیزی را عوض کردی؟</label><input id="recName" type="text" placeholder="مثلاً محورها را موازی کردم" required></div>
+      <div><label for="recDist">مسافت (متر)</label><input id="recDist" type="number" min="0" step="0.1" placeholder="مثلاً ۳/۵" required></div>
+      <button class="primary" type="submit">ثبت کن</button>
+    </form>
+    <div style="overflow-x:auto">
+    <table id="recTable"><thead><tr><th>آزمایش</th><th>تغییر</th><th>مسافت (متر)</th></tr></thead>
+    <tbody><tr id="recEmpty"><td colspan="3" style="color:var(--muted)">هنوز آزمایشی ثبت نشده است.</td></tr></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- 8 QUIZ -->
+<section id="quiz">
+  <div class="sec-head"><div class="num" style="background:var(--ink)">۸</div><h2>آزمون مهندسان ششم</h2></div>
+  <p class="lead">اگر اشتباه کردی نگران نباش؛ راهنمایی را بخوان و دوباره تلاش کن. پاسخ درست هر سؤال یک ⭐ دارد.</p>
+  <div id="quizBox"></div>
+  <div class="scorebar">
+    <div class="big-stars" id="finalStars">☆☆☆☆☆☆☆☆</div>
+    <p id="finalText" style="font-weight:800">هنوز آزمونی شروع نشده است.</p>
+    <div class="secret" id="secret">🎉 جمله رمزی مهندس‌ها: «هر نمونه خراب، یک درس تازه است!»</div>
+  </div>
+</section>
+
+<footer>
+  <div class="detail" style="text-align:center">
+    <h3>جمع‌بندی در یک نگاه</h3>
+    <p><b>نیاز</b> ⬅ ایده ⬅ انتخاب طرح ⬅ نقشه و مواد ⬅ ساخت نمونه ⬅ آزمایش منصفانه ⬅ مشاهده ⬅ <b>اصلاح و بهبود</b></p>
+    <p>انرژی ذخیره‌شده به انرژی حرکتی تبدیل می‌شود و اصطکاک بخشی از آن را به گرما و صدا تبدیل می‌کند.</p>
+  </div>
+  <p class="credit">تهیه شده توسط دبیر علوم رویا صحاف نائینی</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var faNum=function(n){return String(n).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d];}).replace(".", "٫");};
+var stars=0, muted=false, audioCtx=null;
+function addStars(n){stars+=n;document.getElementById("starCount").textContent="⭐ "+faNum(stars);}
+function beep(ok){
+  if(muted)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var notes=ok?[523,659,784]:[330,262],t=audioCtx.currentTime;
+    notes.forEach(function(f,i){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t+i*.13);
+      g.gain.exponentialRampToValueAtTime(.22,t+i*.13+.03);
+      g.gain.exponentialRampToValueAtTime(.0001,t+i*.13+.22);
+      o.connect(g);g.connect(audioCtx.destination);o.start(t+i*.13);o.stop(t+i*.13+.25);
+    });
+  }catch(e){}
+}
+document.getElementById("muteBtn").addEventListener("click",function(){
+  muted=!muted;this.textContent=muted?"🔇 صدا خاموش":"🔊 صدا روشن";if(!muted)beep(true);
+});
+
+/* ---------- vehicles ---------- */
+function vehicleSVG(kind,color){
+  var wheel=function(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#263238"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.42)+'" fill="#ced4da"/>';};
+  var bodies={
+    bus:'<rect x="18" y="26" width="204" height="62" rx="14" fill="'+color+'"/>'+[0,1,2,3,4].map(function(i){return '<rect x="'+(32+i*38)+'" y="38" width="30" height="26" rx="5" fill="#d0ebff"/>';}).join("")+wheel(58,92,17)+wheel(182,92,17),
+    kart:'<path d="M30 82 L70 58 L150 58 L205 82 Z" fill="'+color+'"/><rect x="92" y="34" width="42" height="30" rx="8" fill="#263238"/><circle cx="113" cy="26" r="15" fill="#ffd43b"/>'+wheel(58,90,18)+wheel(182,90,18),
+    carrier:'<rect x="14" y="30" width="196" height="10" rx="5" fill="'+color+'"/><rect x="14" y="66" width="196" height="10" rx="5" fill="'+color+'"/><path d="M40 30 l14-16 h44 l14 16Z" fill="#74c0fc"/><path d="M120 30 l14-16 h44 l14 16Z" fill="#ffa8a8"/><path d="M70 66 l14-16 h44 l14 16Z" fill="#8ce99a"/><rect x="196" y="52" width="30" height="40" rx="6" fill="#495057"/>'+wheel(52,94,15)+wheel(120,94,15)+wheel(200,94,15),
+    grader:'<rect x="30" y="34" width="150" height="34" rx="10" fill="'+color+'"/><rect x="120" y="8" width="48" height="34" rx="8" fill="#d0ebff"/><path d="M70 92 L150 66 L158 92Z" fill="#868e96"/>'+wheel(48,88,20)+wheel(196,88,20),
+    offroad:'<path d="M24 78 L36 44 L84 36 L120 16 L176 16 L206 44 L216 78Z" fill="'+color+'"/><rect x="126" y="24" width="42" height="24" rx="5" fill="#d0ebff"/><rect x="82" y="26" width="36" height="24" rx="5" fill="#d0ebff"/>'+wheel(62,88,22)+wheel(178,88,22),
+    tractor:'<rect x="96" y="14" width="56" height="52" rx="8" fill="'+color+'"/><rect x="104" y="22" width="40" height="30" rx="5" fill="#d0ebff"/><path d="M30 66 h80 l10 22 H36Z" fill="'+color+'"/><rect x="52" y="30" width="10" height="38" fill="#495057"/>'+wheel(58,86,17)+wheel(168,78,31)
+  };
+  return '<svg viewBox="0 0 240 118" role="img" aria-label="تصویر خودرو">'+bodies[kind]+'</svg>';
+}
+var vehicles=[
+ {kind:"bus",color:"#f08c00",cls:"c-amber",name:"اتوبوس",need:"جابه‌جایی تعداد زیادی مسافر",why:"بدنه کشیده و بلندش جای زیادی برای صندلی دارد و چرخ‌های بزرگ و مقاومش وزن مسافرها را تحمل می‌کنند.",chips:["معمولاً ۶ چرخ","بزرگ و طویل","فضای زیاد برای مسافر"]},
+ {kind:"kart",color:"#d6336c",cls:"c-pink",name:"خودروی مسابقه کارتینگ",need:"مسابقه با سرعت و چابکی زیاد",why:"کوتاه، سبک و کم‌ارتفاع است تا مقاومت هوا کم شود و در پیچ‌ها چابک بچرخد. چرخ‌هایش کوچک و پهن و مناسب سرعت‌اند.",chips:["۴ چرخ کوچک و پهن","خیلی کوچک","سبک و کم‌ارتفاع"]},
+ {kind:"carrier",color:"#2476a8",cls:"c-blue",name:"کامیون حمل خودرو",need:"حمل هم‌زمان چند خودرو",why:"طبقه‌های حمل و بدنه کشیده‌اش چند خودرو را با هم می‌برد و چرخ‌های زیاد و بزرگش بار سنگین را پخش می‌کنند.",chips:["چند محور، چرخ‌های زیاد","بزرگ و طویل","طبقات حمل خودرو"]},
+ {kind:"grader",color:"#e8590c",cls:"c-orange",name:"گریدر",need:"راه‌سازی و هموارکردن زمین و جاده",why:"تیغه پهن وسطش خاک را صاف می‌کند و چرخ‌های بسیار بزرگ و آج‌دارش روی زمین ناهموار راه‌سازی جلو می‌روند.",chips:["۶ چرخ بزرگ آج‌دار","خیلی بزرگ","تیغه مخصوص تسطیح"]},
+ {kind:"offroad",color:"#0ca678",cls:"c-teal",name:"خودروی آفرود",need:"حرکت در راه‌های خاکی و کوهستانی",why:"بدنه محکم و ارتفاع زیاد از زمین، و چرخ‌های پهن و آج‌دارش از سنگ و گل و شیب ردش می‌کنند.",chips:["۴ چرخ پهن آج‌دار","اندازه متوسط","ارتفاع زیاد از زمین"]},
+ {kind:"tractor",color:"#7048e8",cls:"c-purple",name:"تراکتور",need:"کار کشاورزی؛ شخم‌زدن و کشیدن ابزارها",why:"دو چرخ عقب بسیار بزرگ و آج‌دارش در خاک مزرعه فرو نمی‌روند و نیروی کشیدن ابزارهای کشاورزی را می‌دهند.",chips:["چرخ عقب بسیار بزرگ","بزرگ و محکم","مناسب زمین کشاورزی"]}
+];
+var vGrid=document.getElementById("vehicleGrid"), vDetail=document.getElementById("vehicleDetail");
+vehicles.forEach(function(v,i){
+  var b=document.createElement("button");b.type="button";b.className="card "+v.cls;
+  b.innerHTML='<div class="art">'+vehicleSVG(v.kind,v.color)+'</div><div class="band">'+v.name+'</div><div class="body"><b>نیاز:</b> '+v.need+'</div>';
+  b.addEventListener("click",function(){
+    vGrid.querySelectorAll(".card").forEach(function(c){c.classList.remove("sel");});
+    b.classList.add("sel");beep(true);
+    vDetail.innerHTML="<h3>"+v.name+" چرا این شکلی است؟</h3><p>"+v.why+"</p><div class='chips'>"+v.chips.map(function(c){return "<span class='chip'>"+c+"</span>";}).join("")+"</div>";
+  });
+  vGrid.appendChild(b);
+  if(i===0)b.click();
+});
+
+/* ---------- simulator ---------- */
+var groups=[
+ {key:"body",title:"بدنه",opts:[
+   {id:"light",label:"سبک مقوایی",sub:"جرم کم",f:1},
+   {id:"heavy",label:"سنگین چوبی",sub:"جرم زیاد، محکم‌تر",f:.72},
+   {id:"stream",label:"سبک و کشیده",sub:"مقاومت هوای کمتر",f:1.12}]},
+ {key:"wheel",title:"چرخ‌ها",opts:[
+   {id:"smooth",label:"هم‌اندازه و صاف",sub:"روی سطح صاف عالی",f:1},
+   {id:"tread",label:"پهن و آج‌دار",sub:"روی خاک و فرش بهتر",f:.86},
+   {id:"unequal",label:"ناهم‌اندازه",sub:"یکی کوچک، یکی بزرگ!",f:.62}]},
+ {key:"energy",title:"منبع انرژی",opts:[
+   {id:"balloon",label:"بادکنک",sub:"تلاش کم",f:8.5,effort:1},
+   {id:"slope",label:"سطح شیب‌دار",sub:"گرانش زمین",f:9,effort:2},
+   {id:"band",label:"کش کشیده",sub:"انرژی ذخیره‌شده",f:10,effort:2},
+   {id:"motor",label:"موتور و باتری",sub:"تلاش و انرژی زیاد",f:12.5,effort:3}]},
+ {key:"surface",title:"سطح حرکت",opts:[
+   {id:"flat",label:"کف صاف",sub:"اصطکاک کم",f:1},
+   {id:"dirt",label:"خاکی",sub:"اصطکاک متوسط",f:.76},
+   {id:"carpet",label:"فرش زبر",sub:"اصطکاک زیاد",f:.6}]}
+];
+var choice={body:"light",wheel:"smooth",energy:"band",surface:"flat"};
+var simBox=document.getElementById("simChoices");
+groups.forEach(function(g){
+  var div=document.createElement("div");div.className="choice-group";
+  div.innerHTML="<h3>"+g.title+"</h3>";
+  var opts=document.createElement("div");opts.className="opts";
+  g.opts.forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.className="opt"+(choice[g.key]===o.id?" sel":"");
+    b.innerHTML=o.label+"<small>"+o.sub+"</small>";
+    b.addEventListener("click",function(){
+      choice[g.key]=o.id;
+      opts.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");});
+      b.classList.add("sel");beep(true);placeCar(0,0);
+    });
+    opts.appendChild(b);
+  });
+  div.appendChild(opts);simBox.appendChild(div);
+});
+var X0=70, PX=44; /* px per metre, 14m -> 686 */
+var ticks=document.getElementById("ticks"), tickHtml="";
+for(var m=0;m<=14;m+=2){tickHtml+='<text x="'+(X0+m*PX)+'" y="222">'+faNum(m)+'</text><line x1="'+(X0+m*PX)+'" y1="190" x2="'+(X0+m*PX)+'" y2="202" stroke="#b08968" stroke-width="3"/>';}
+ticks.innerHTML=tickHtml;
+var tz=document.getElementById("targetZone");
+tz.setAttribute("x",X0+8.5*PX);tz.setAttribute("width",2*PX);
+document.getElementById("flag").setAttribute("transform","translate("+(X0+9.5*PX)+",0)");
+var car=document.getElementById("simCar");
+function placeCar(dist,dev){
+  car.setAttribute("transform","translate("+(X0+dist*PX)+","+(179+dev)+")");
+  car.querySelectorAll(".wheel").forEach(function(w,i){
+    var cx=i===0?-34:36;
+    w.setAttribute("transform","rotate("+(dist*PX*2.2)+" "+cx+" 0)");
+  });
+}
+placeCar(0,0);
+function optOf(key){var g=groups.filter(function(x){return x.key===key;})[0];return g.opts.filter(function(o){return o.id===choice[key];})[0];}
+var attempts=0, simDone=false, running=false;
+document.getElementById("runBtn").addEventListener("click",function(){
+  if(running)return;running=true;this.disabled=true;
+  attempts++;document.getElementById("attemptInfo").textContent="تلاش: "+faNum(attempts);
+  var body=optOf("body"),wheel=optOf("wheel"),energy=optOf("energy"),surface=optOf("surface");
+  var wf=wheel.f, sf=surface.f;
+  if(wheel.id==="tread"&&(surface.id==="dirt"||surface.id==="carpet")){wf=1;sf=Math.min(1,sf+.18);}
+  var dist=Math.round(energy.f*body.f*wf*sf*10)/10;
+  var dev=wheel.id==="unequal"?26:0;
+  var start=null,dur=1500;
+  function frame(ts){
+    if(!start)start=ts;
+    var p=Math.min(1,(ts-start)/dur), ease=1-Math.pow(1-p,3);
+    placeCar(dist*ease,dev*ease);
+    if(p<1)requestAnimationFrame(frame);
+    else{running=false;document.getElementById("runBtn").disabled=false;showResult(dist,energy);}
+  }
+  requestAnimationFrame(frame);
+});
+function showResult(dist,energy){
+  var box=document.getElementById("simResult");
+  var inZone=dist>=8.5&&dist<=10.5, near=!inZone&&dist>=7&&dist<=12;
+  var tips=[];
+  if(choice.wheel==="unequal")tips.push("چرخ‌های ناهم‌اندازه خودرو را کج کردند؛ چرخ‌ها باید هم‌اندازه و محورها موازی باشند.");
+  if(choice.body==="heavy")tips.push("بدنه سنگین برای راه‌افتادن انرژی بیشتری می‌خواهد؛ بدنه سبک‌تر دورتر می‌رود.");
+  if(choice.surface==="carpet")tips.push("فرش زبر اصطکاک زیادی دارد و انرژی حرکتی را به گرما تبدیل می‌کند.");
+  if(choice.surface==="dirt"&&choice.wheel!=="tread")tips.push("روی خاک، چرخ پهن و آج‌دار کمتر فرو می‌رود و بهتر جلو می‌رود.");
+  if(dist<8.5&&!tips.length)tips.push("انرژی ذخیره‌شده کم بود؛ منبع قوی‌تر یا بدنه سبک‌تر و کشیده‌تر را امتحان کن.");
+  if(dist>10.5)tips.push("از مقصد رد شدی! انرژی کمتر یعنی کنترل بیشتر؛ بادکنک یا شیب ملایم‌تر را امتحان کن.");
+  var title,cls,earned=0;
+  if(inZone){cls="good";earned=energy.effort===1?3:(energy.effort===2?2:1);
+    title="🎉 بسته دقیقاً به مقصد رسید! "+faNum(earned)+" ستاره گرفتی.";}
+  else if(near){cls="mid";title="نزدیک شدی! یک اصلاح کوچک دیگر لازم است.";}
+  else{cls="bad";title="به مقصد نرسید؛ اما همین مشاهده، درس تازه توست!";}
+  if(inZone&&!simDone){addStars(earned);simDone=true;beep(true);}
+  else if(inZone){beep(true);title+=" (ستاره این چالش را قبلاً گرفته‌ای؛ حالا با تلاش کمتر امتحان کن!)";}
+  else beep(false);
+  box.className="result show "+cls;
+  box.innerHTML='<div class="dist">مسافت: '+faNum(dist.toFixed(1))+' متر</div>'+
+    '<div class="meter"><i style="width:'+Math.min(100,dist/14*100)+'%"></i></div>'+
+    "<p><b>"+title+"</b></p>"+
+    (tips.length?"<p>🔍 مشاهده مهندس: "+tips.join(" ")+"</p>":"<p>🔍 مشاهده مهندس: انتخاب‌هایت با نیاز مأموریت جور بود!</p>")+
+    (inZone?"":"<p>فقط <b>یک چیز</b> را عوض کن و دوباره آزمایش کن.</p>");
+}
+document.getElementById("resetSim").addEventListener("click",function(){
+  attempts=0;document.getElementById("attemptInfo").textContent="تلاش: ۰";
+  document.getElementById("simResult").className="result";placeCar(0,0);beep(true);
+});
+
+/* ---------- fix game ---------- */
+var fixes=[
+ {q:"خودرو به یک سمت می‌پیچد و از خط راست بیرون می‌رود.",opts:["محورها را موازی و چرخ‌ها را هم‌اندازه می‌کنم","کش را بیشتر می‌کشم","بدنه را سنگین‌تر می‌کنم"],a:0,hint:"به چرخ‌ها و محورها نگاه کن؛ کدام سمت عقب می‌ماند؟",why:"چرخ کوچک‌تر با هر دور مسافت کمتری می‌رود، پس آن سمت عقب می‌ماند و خودرو می‌پیچد."},
+ {q:"خودرو خیلی زود می‌ایستد، هرچند کش را خوب کشیده‌ایم.",opts:["چرخ‌ها را بزرگ‌تر می‌کنم","محور را داخل نی آزاد می‌کنم تا اصطکاک کم شود","بار بیشتری می‌گذارم"],a:1,hint:"چه چیزی جلوی چرخیدن محور را می‌گیرد؟",why:"اصطکاک محور با بدنه انرژی حرکتی را به گرما تبدیل می‌کند؛ نیِ آزاد این اصطکاک را کم می‌کند."},
+ {q:"وسط راه یک چرخ می‌افتد و خودرو از هم باز می‌شود.",opts:["روی سطح صاف‌تری آزمایش می‌کنم","کش قوی‌تری می‌گذارم","اتصال چرخ به محور و بدنه را محکم‌تر می‌کنم"],a:2,hint:"مشکل از استحکام است یا از انرژی؟",why:"یکی از سه ویژگی سنجش خودرو استحکام است؛ اتصال‌ها باید محکم باشند."},
+ {q:"خودرو روی فرش زود می‌ایستد ولی روی کف صاف دور می‌رود.",opts:["اصطکاک فرش بیشتر است؛ سطح صاف‌تر یا چرخ آج‌دار انتخاب می‌کنم","گرانش روی فرش کمتر است","بدنه روی فرش سنگین‌تر می‌شود"],a:0,hint:"تفاوت دو سطح در چیست؟",why:"سطح زبر اصطکاک بیشتری دارد و حرکت را زودتر کند می‌کند؛ گرانش در هر دو جا یکی است."}
+];
+function buildQuestions(list,boxId,onCorrect){
+  var box=document.getElementById(boxId);
+  list.forEach(function(item,qi){
+    var done=false;
+    var div=document.createElement("div");div.className="q";
+    div.innerHTML="<h3>"+faNum(qi+1)+". "+item.q+"</h3>";
+    var opts=document.createElement("div");opts.className="opts";
+    var fb=document.createElement("div");fb.className="feedback";fb.setAttribute("aria-live","polite");
+    item.opts.forEach(function(text,oi){
+      var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=text;
+      b.addEventListener("click",function(){
+        if(done)return;
+        if(oi===item.a){
+          done=true;b.classList.add("right");beep(true);addStars(1);
+          fb.className="feedback show ok";fb.innerHTML="✅ آفرین مهندس! "+item.why;
+          if(onCorrect)onCorrect();
+        }else{
+          b.classList.add("wrong");beep(false);
+          fb.className="feedback show no";fb.innerHTML="💡 اشکالی ندارد؛ دوباره فکر کن. راهنمایی: "+item.hint;
+          setTimeout(function(){b.classList.remove("wrong");},900);
+        }
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);div.appendChild(fb);box.appendChild(div);
+  });
+}
+buildQuestions(fixes,"fixGame",null);
+
+/* ---------- record table ---------- */
+var recCount=0;
+document.getElementById("recForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=document.getElementById("recName").value.trim();
+  var dist=document.getElementById("recDist").value;
+  if(!name||dist==="")return;
+  var empty=document.getElementById("recEmpty");if(empty)empty.remove();
+  recCount++;
+  var tr=document.createElement("tr");
+  [faNum(recCount),name,faNum(dist)].forEach(function(v){
+    var td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+  });
+  document.querySelector("#recTable tbody").appendChild(tr);
+  this.reset();beep(true);
+});
+
+/* ---------- quiz ---------- */
+var quiz=[
+ {q:"اولین قدم طراحی یک وسیله چیست؟",opts:["خریدن مواد گران","شناختن نیاز یا مسئله","رنگ‌کردن بدنه"],a:1,hint:"مهندس اول می‌پرسد چه مشکلی داریم.",why:"طراحی از نیاز شروع می‌شود؛ وسیله برای حل همان مسئله ساخته می‌شود."},
+ {q:"تراکتور چرا چرخ‌های عقب بسیار بزرگ و آج‌دار دارد؟",opts:["برای مسابقه در پیست","برای حمل مسافر زیاد","برای کار در خاک مزرعه و کشیدن ابزارها"],a:2,hint:"تراکتور کجا کار می‌کند؟",why:"چرخ بزرگ آج‌دار در خاک فرو نمی‌رود و نیروی کشیدن ابزار کشاورزی را می‌دهد."},
+ {q:"کدام‌یک انرژی ذخیره‌شده دارد؟",opts:["کش کشیده‌شده","خودروی در حال حرکت","چرخی که ایستاده است"],a:0,hint:"کدام‌یک منتظر رها شدن است؟",why:"کش کشیده‌شده انرژی ذخیره‌شده دارد و با رها شدن به انرژی حرکتی تبدیل می‌شود."},
+ {q:"خودرو روی سطح شیب‌دار بدون موتور پایین می‌آید؛ چه نیرویی آن را می‌کشد؟",opts:["اصطکاک","نیروی گرانش زمین","مقاومت هوا"],a:1,hint:"زمین همه جسم‌ها را به کدام سمت می‌کشد؟",why:"گرانش زمین خودرو را به پایین شیب می‌کشد و انرژی ذخیره‌شده به حرکت تبدیل می‌شود."},
+ {q:"اصطکاک با انرژی حرکتی خودرو چه می‌کند؟",opts:["آن را بیشتر می‌کند","بخشی از آن را به گرما و صدا تبدیل می‌کند","هیچ اثری ندارد"],a:1,hint:"چرا خودرو سرانجام می‌ایستد؟",why:"اصطکاک خلاف جهت حرکت است و بخشی از انرژی را به گرما و صدا تبدیل می‌کند."},
+ {q:"در آزمایش منصفانه چه کار می‌کنیم؟",opts:["هر بار همه‌چیز را عوض می‌کنیم","هر بار خودرو را هل می‌دهیم","از همان خط شروع رها می‌کنیم و فقط یک چیز را عوض می‌کنیم"],a:2,hint:"چطور می‌فهمیم تغییر نتیجه از چه بود؟",why:"با ثابت نگه‌داشتن بقیه چیزها و عوض‌کردن فقط یک عامل، دلیل نتیجه را می‌فهمیم."},
+ {q:"نمونه ساخته‌شده را با کدام سه ویژگی می‌سنجیم؟",opts:["رنگ، قیمت، اندازه","حرکت روی خط راست، مسافت، استحکام","سرعت، صدا، وزن"],a:1,hint:"مأموریت خودروی ما چه بود؟",why:"خودرو باید روی خط راست، دور برود و محکم باشد؛ با همین سه ویژگی سنجیده می‌شود."},
+ {q:"در خودروی برقی، انرژی الکتریکی باتری به چه تبدیل می‌شود؟",opts:["به چرخش محور و انرژی حرکتی","به انرژی ذخیره‌شده کش","فقط به نور چراغ"],a:0,hint:"موتور الکتریکی چه کار می‌کند؟",why:"موتور انرژی الکتریکی را به چرخش محور و در نتیجه حرکت خودرو تبدیل می‌کند."}
+];
+var quizDone=0;
+buildQuestions(quiz,"quizBox",function(){
+  quizDone++;
+  var s="";for(var i=0;i<quiz.length;i++)s+=i<quizDone?"★":"☆";
+  document.getElementById("finalStars").textContent=s;
+  document.getElementById("finalText").textContent="تا اینجا "+faNum(quizDone)+" از "+faNum(quiz.length)+" پاسخ درست داده‌ای.";
+  if(quizDone===quiz.length){
+    document.getElementById("finalText").textContent="🎉 آزمون کامل شد؛ تو یک مهندس طراح واقعی هستی!";
+    document.getElementById("secret").classList.add("show");
+  }
+});
+</script>
+</body>
+</html>
